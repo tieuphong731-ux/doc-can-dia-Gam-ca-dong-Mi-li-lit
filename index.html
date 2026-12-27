@@ -1,0 +1,2386 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phiếu Luyện Tập Toán Lớp 3A10 - Gam &amp; Mi-li-lít</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Be Vietnam Pro & Nunito hỗ trợ tiếng Việt sắc nét cho tiểu học -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Tone.js tạo hiệu ứng âm thanh tương tác vui nhộn (không cần file âm thanh ngoài) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', '"Nunito"', 'system-ui', 'sans-serif'],
+            display: ['"Nunito"', '"Be Vietnam Pro"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef6ff',
+              100: '#d9ebff',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af',
+            },
+            mint: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Thiết lập chung & hiệu ứng mượt mà */
+    html, body {
+      font-family: "Be Vietnam Pro", "Nunito", system-ui, sans-serif;
+      background: linear-gradient(180deg, #f0f7ff 0%, #f8fafc 40%, #fefce8 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Ẩn thanh cuộn ngang trên tab menu di động nhưng vẫn vuốt mượt */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Hiệu ứng nhảy nhẹ khi trả lời đúng */
+    @keyframes popIn {
+      0% { transform: scale(0.94); opacity: 0; }
+      70% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Hiệu ứng rung nhẹ khi nhập sai */
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shakeX 0.38s ease;
+    }
+
+    /* Thanh trượt tùy chỉnh cho Phòng thực hành ca nước */
+    input[type="range"].water-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 12px;
+      border-radius: 9999px;
+      background: #dbeafe;
+      outline: none;
+    }
+    input[type="range"].water-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      border: 3px solid white;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+      cursor: pointer;
+    }
+    input[type="range"].water-slider::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      border: 3px solid white;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+      cursor: pointer;
+    }
+
+    /* Nút nổi phong cách học tập thân thiện */
+    .btn-3d {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-3d:active {
+      transform: translateY(2px);
+    }
+
+    /* Tối ưu SVG cân & ca */
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Định dạng khi IN PHIẾU GIẤY A4 CHO LỚP 3A10 */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      #printArea {
+        display: block !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .print-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1.5px solid #cbd5e1 !important;
+        border-radius: 10px !important;
+        padding: 10px 12px !important;
+        margin-bottom: 10px !important;
+        background: #ffffff !important;
+      }
+      .print-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 10mm 10mm 12mm 10mm;
+      }
+    }
+    .print-only {
+      display: none;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-14">
+
+  <!-- ==================== PHẦN HIỂN THỊ KHI IN A4 ==================== -->
+  <div id="printArea" class="print-only"></div>
+
+  <!-- ==================== GIAO DIỆN WEB CHÍNH ==================== -->
+  <div id="appShell" class="no-print max-w-6xl mx-auto px-3 sm:px-5 pt-4 sm:pt-6">
+
+    <!-- HEADER: Tiêu đề, tên học sinh & điểm số -->
+    <header class="bg-white/95 backdrop-blur rounded-3xl shadow-md border border-blue-100 p-4 sm:p-6 mb-4 sm:mb-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <!-- Icon lớp học 3A10 -->
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-sky-500 flex items-center justify-center text-white shadow-lg shadow-blue-200 shrink-0">
+            <svg viewBox="0 0 64 64" class="w-10 h-10" aria-hidden="true">
+              <line x1="32" y1="12" x2="32" y2="50" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              <line x1="18" y1="50" x2="46" y2="50" stroke="white" stroke-width="5" stroke-linecap="round"/>
+              <line x1="12" y1="20" x2="52" y2="20" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              <path d="M12 20 L6 34 L18 34 Z" fill="#fef08a" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M52 20 L46 34 L58 34 Z" fill="#a7f3d0" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="32" cy="18" r="4.5" fill="#fde047" stroke="white" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-blue-100 text-blue-700 tracking-wide">
+                LỚP 3A10
+              </span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+                Toán lớp 3 · Gam (g/kg) &amp; Mi-li-lít (ml/l)
+              </span>
+            </div>
+            <h1 class="font-display text-xl sm:text-2xl md:text-3xl font-black text-slate-900 leading-tight">
+              Luyện Tập Đọc Cân Đĩa &amp; Ca Đong
+            </h1>
+          </div>
+        </div>
+
+        <!-- Khối trạng thái: Tên HS, Điểm, Chuỗi đúng, Nút tiện ích -->
+        <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+          <!-- Thống kê điểm -->
+          <div class="flex items-center justify-between sm:justify-start gap-3 bg-gradient-to-r from-indigo-50 to-sky-50 border border-indigo-100 rounded-2xl px-3.5 py-2.5">
+            <div class="text-center min-w-[54px]">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Đã đúng</div>
+              <div class="font-display text-lg font-black text-emerald-600"><span id="statCorrect">0</span>/<span id="statTotal">0</span></div>
+            </div>
+            <div class="w-px h-8 bg-indigo-200"></div>
+            <div class="text-center min-w-[46px]">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Điểm ⭐</div>
+              <div id="statScore" class="font-display text-lg font-black text-amber-500">0</div>
+            </div>
+            <div class="w-px h-8 bg-indigo-200"></div>
+            <div class="text-center min-w-[44px]">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Chuỗi 🔥</div>
+              <div id="statStreak" class="font-display text-lg font-black text-rose-500">0</div>
+            </div>
+          </div>
+
+          <!-- Các nút nhanh: Âm thanh, In phiếu A4, Làm lại -->
+          <div class="flex items-center gap-2">
+            <button id="btnSound" type="button" onclick="toggleSound()" class="btn-3d flex-1 sm:flex-none px-3 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 border border-slate-200" title="Bật/tắt âm thanh">
+              <span id="soundIcon">🔊</span>
+              <span class="hidden sm:inline" id="soundLabel">Âm thanh</span>
+            </button>
+            <button type="button" onclick="openPrintModal()" class="btn-3d flex-1 sm:flex-none px-3.5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm shadow-emerald-200">
+              <span>🖨️</span>
+              <span>In phiếu A4</span>
+            </button>
+            <button type="button" onclick="openResetModal()" class="btn-3d px-3 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs sm:text-sm border border-rose-200" title="Xóa kết quả làm lại">
+              ↺
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thanh nhập tên học sinh & Chế độ luyện tập -->
+      <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2 flex-1 max-w-md">
+          <label for="studentNameInput" class="text-xs font-bold text-slate-600 whitespace-nowrap">👤 Họ tên HS:</label>
+          <input id="studentNameInput" type="text" placeholder="Ví dụ: Nguyễn Minh Anh - 3A10" oninput="saveStudentName(this.value)"
+                 class="w-full px-3 py-1.5 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none font-medium"/>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Công tắc chế độ Thi thử (ẩn gợi ý) -->
+          <button id="btnModeToggle" type="button" onclick="toggleExamMode()" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100">
+            💡 Chế độ: Luyện tập (Có gợi ý)
+          </button>
+          <!-- Thanh tiến độ tổng -->
+          <div class="flex items-center gap-2 bg-slate-100 rounded-xl px-3 py-1.5">
+            <div class="w-24 sm:w-28 h-2.5 bg-white rounded-full overflow-hidden border border-slate-200">
+              <div id="globalProgressBar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="globalProgressPct" class="text-xs font-extrabold text-slate-600 min-w-[32px] text-right">0%</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- BANNER PHÂN TÍCH CÂU MẪU TRONG ẢNH (Có thể thu gọn) -->
+    <section class="mb-4 sm:mb-5">
+      <div class="bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 border-2 border-amber-200 rounded-3xl overflow-hidden shadow-sm">
+        <button type="button" onclick="toggleDiagnosis()" class="w-full px-4 sm:px-5 py-3 flex items-center justify-between text-left hover:bg-amber-100/40 transition-colors">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-xl shrink-0">🎯</span>
+            <div class="min-w-0">
+              <div class="font-display font-extrabold text-sm sm:text-base text-amber-900 truncate">
+                Bí kíp sửa 2 lỗi dễ mắc nhất từ Câu 4 trong ảnh (M1)
+              </div>
+              <div class="text-xs text-amber-700">Chạm để xem / thu gọn mẹo tránh bẫy 1000 g &amp; 500 ml</div>
+            </div>
+          </div>
+          <span id="diagChevron" class="text-amber-800 font-black text-lg transition-transform duration-200 shrink-0 ml-2">▾</span>
+        </button>
+        <div id="diagnosisBody" class="px-4 sm:px-5 pb-4 pt-1 border-t border-amber-200/70">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-2">
+            <div class="bg-white/90 rounded-2xl p-3 border border-rose-200 shadow-sm">
+              <div class="flex items-center gap-1.5 font-extrabold text-rose-700 text-xs sm:text-sm mb-1">
+                <span>⚖️</span> Lỗi 1: Nhầm 100 g thành 1000 g
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Trong ảnh, trên đĩa cân có quả cân <strong class="text-slate-900">100 g</strong> nhưng HS viết nhầm <span class="line-through text-rose-600 font-bold">1000 g</span> (thừa 1 số 0). Mẹo: <em>Nhìn kỹ từng số 0</em> và nhớ <strong class="text-blue-700">1000 g = 1 kg</strong> rất nặng!
+              </p>
+            </div>
+            <div class="bg-white/90 rounded-2xl p-3 border border-sky-200 shadow-sm">
+              <div class="flex items-center gap-1.5 font-extrabold text-sky-700 text-xs sm:text-sm mb-1">
+                <span>🧪</span> Lỗi 2: Đọc nhầm nhãn 500 ml trên đỉnh ca
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Ca nước chỉ in <strong class="text-slate-900">500 ml</strong> ở vạch trên cùng nên HS điền nhầm <span class="line-through text-rose-600 font-bold">500 ml</span>. Mẹo: <em>Đếm số khoảng chia</em> từ đáy lên (<strong class="text-emerald-700">500 : 5 = 100 ml/vạch</strong>) rồi đếm đến mặt nước!
+              </p>
+            </div>
+            <div class="bg-white/90 rounded-2xl p-3 border border-emerald-200 shadow-sm">
+              <div class="flex items-center gap-1.5 font-extrabold text-emerald-700 text-xs sm:text-sm mb-1">
+                <span>✍️</span> Quy tắc vàng: SỐ + ĐƠN VỊ ĐO
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Đề ghi <em>"Viết số và đơn vị đo"</em> → Bắt buộc ghi đủ cả số lẫn <strong class="text-slate-900">g / kg</strong> (khối lượng) hoặc <strong class="text-slate-900">ml / l</strong> (lượng nước). Ví dụ: <strong>100 g</strong>, <strong>300 ml</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THANH TAB CHỌN NGUỒN ĐỀ (Có cuộn mượt trên mobile) -->
+    <nav class="mb-4 sm:mb-5" aria-label="Nguồn bài tập">
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="tabsContainer">
+        <!-- Render bằng JS -->
+      </div>
+    </nav>
+
+    <!-- BỘ LỌC NHANH THEO DẠNG BÀI (Chỉ hiện khi ở các tab câu hỏi) -->
+    <div id="filterBar" class="mb-4 flex flex-wrap items-center justify-between gap-2 bg-white/80 border border-slate-200 rounded-2xl px-3.5 py-2.5 shadow-sm">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-xs font-bold text-slate-500 mr-1">Lọc dạng:</span>
+        <button data-filter="all" onclick="setFilter('all')" class="filter-btn px-3 py-1 rounded-xl text-xs font-bold transition-all">Tất cả</button>
+        <button data-filter="balance" onclick="setFilter('balance')" class="filter-btn px-3 py-1 rounded-xl text-xs font-bold transition-all">⚖️ Cân đĩa</button>
+        <button data-filter="cup" onclick="setFilter('cup')" class="filter-btn px-3 py-1 rounded-xl text-xs font-bold transition-all">🧪 Ca đong ml</button>
+        <button data-filter="dial" onclick="setFilter('dial')" class="filter-btn px-3 py-1 rounded-xl text-xs font-bold transition-all">🕰️ Cân đồng hồ</button>
+        <button data-filter="advanced" onclick="setFilter('advanced')" class="filter-btn px-3 py-1 rounded-xl text-xs font-bold transition-all">🚀 Bài nâng cao</button>
+      </div>
+      <div id="sectionMeta" class="text-xs font-bold text-slate-500"></div>
+    </div>
+
+    <!-- KHU VỰC HIỂN THỊ NỘI DUNG CHÍNH (Danh sách câu hỏi HOẶC Phòng thực hành ảo) -->
+    <main id="mainContent" class="min-h-[380px]"></main>
+
+    <footer class="mt-6 text-center text-xs text-slate-400">
+      Thiết kế riêng cho học sinh lớp 3A10 · Chúc các em làm bài thật cẩn thận và đạt điểm 10! 🌟
+    </footer>
+  </div>
+
+  <!-- ==================== MODAL TÙY CHỌN IN PHIẾU A4 ==================== -->
+  <div id="printModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-5 sm:p-6 animate-pop border border-slate-100">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div>
+          <h3 class="font-display font-black text-xl text-slate-900">🖨️ In phiếu bài tập lớp 3A10</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Khổ A4 dọc, có dòng chấm điền cả số và đơn vị đo.</p>
+        </div>
+        <button type="button" onclick="closeModal('printModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
+      </div>
+
+      <div class="space-y-3 my-4 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">Chọn bộ đề muốn in:</label>
+          <select id="printSourceSelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 font-semibold text-sm outline-none focus:border-blue-400">
+            <option value="tuong_tu">🔥 Đề tương tự câu trong ảnh (8 câu sát HK1)</option>
+            <option value="sgk">📘 Sách giáo khoa – KNTT, CD, CTST (9 câu)</option>
+            <option value="vbt">📒 Vở bài tập – KNTT, CD, CTST (8 câu)</option>
+            <option value="nang_cao">🚀 Nâng cao &amp; Đề trên mạng (8 câu)</option>
+            <option value="mix">⭐ Đề tổng hợp 10 câu (đủ mọi dạng cho 3A10)</option>
+            <option value="all">📚 Toàn bộ 33 câu (Tập phiếu đầy đủ)</option>
+          </select>
+        </div>
+        <label class="flex items-center gap-2.5 bg-amber-50 border border-amber-200 rounded-xl p-3 cursor-pointer">
+          <input id="printWithAnswers" type="checkbox" class="w-4 h-4 accent-amber-600 rounded">
+          <span class="text-xs sm:text-sm font-bold text-amber-900">In kèm bảng đáp án dành cho Giáo viên / Phụ huynh</span>
+        </label>
+        <label class="flex items-center gap-2.5 bg-blue-50 border border-blue-200 rounded-xl p-3 cursor-pointer">
+          <input id="printWithHints" type="checkbox" checked class="w-4 h-4 accent-blue-600 rounded">
+          <span class="text-xs sm:text-sm font-bold text-blue-900">In dòng nhắc "Kiểm tra số 0 và đơn vị g, kg, ml, l"</span>
+        </label>
+      </div>
+
+      <div class="flex gap-2.5">
+        <button type="button" onclick="closeModal('printModal')" class="flex-1 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Đóng</button>
+        <button type="button" onclick="executePrint()" class="btn-3d flex-1 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-md shadow-emerald-200">In / Lưu PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL XÁC NHẬN LÀM LẠI ==================== -->
+  <div id="resetModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-5 sm:p-6 animate-pop text-center border border-slate-100">
+      <div class="text-4xl mb-2">↺</div>
+      <h3 class="font-display font-black text-xl text-slate-900">Làm lại từ đầu?</h3>
+      <p class="text-xs sm:text-sm text-slate-600 mt-1.5 mb-5">
+        Tất cả câu trả lời và điểm số đã lưu của bạn sẽ được xóa để luyện tập lượt mới.
+      </p>
+      <div class="flex gap-2.5">
+        <button type="button" onclick="closeModal('resetModal')" class="flex-1 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Giữ lại</button>
+        <button type="button" onclick="confirmReset()" class="btn-3d flex-1 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-sm">Xóa &amp; làm lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST THÔNG BÁO NHẸ ==================== -->
+  <div id="toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-xl items-center gap-2 max-w-[92vw]">
+    <span id="toastIcon">✨</span>
+    <span id="toastMsg">Thông báo</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /* =====================================================================
+     * 1. QUẢN LÝ ÂM THANH VỚI TONE.JS (An toàn với try/catch)
+     * ===================================================================== */
+    let soundEnabled = true;
+    let synth = null;
+
+    /**
+     * Khởi tạo bộ phát âm thanh Tone.js khi có tương tác người dùng
+     */
+    function initAudio() {
+      if (!soundEnabled || typeof Tone === 'undefined') return;
+      try {
+        if (Tone.context && Tone.context.state !== 'running') {
+          Tone.start().catch(() => {});
+        }
+        if (!synth) {
+          synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'triangle' },
+            envelope: { attack: 0.01, decay: 0.14, sustain: 0.1, release: 0.25 }
+          }).toDestination();
+          synth.volume.value = -8;
+        }
+      } catch (err) {
+        // Bỏ qua nếu trình duyệt chặn audio
+      }
+    }
+
+    /**
+     * Phát hiệu ứng âm thanh theo trạng thái
+     * @param {'correct'|'wrong'|'warn'|'click'|'fanfare'} type
+     */
+    function playSound(type) {
+      if (!soundEnabled || typeof Tone === 'undefined') return;
+      try {
+        initAudio();
+        if (!synth) return;
+        const now = Tone.now();
+        if (type === 'correct') {
+          synth.triggerAttackRelease(['C5', 'E5'], '16n', now);
+          synth.triggerAttackRelease(['G5', 'C6'], '8n', now + 0.1);
+        } else if (type === 'wrong') {
+          synth.triggerAttackRelease('E3', '16n', now);
+          synth.triggerAttackRelease('C3', '8n', now + 0.11);
+        } else if (type === 'warn') {
+          synth.triggerAttackRelease('A4', '16n', now);
+          synth.triggerAttackRelease('F4', '16n', now + 0.09);
+        } else if (type === 'click') {
+          synth.triggerAttackRelease('G5', '32n', now);
+        } else if (type === 'fanfare') {
+          synth.triggerAttackRelease('C5', '16n', now);
+          synth.triggerAttackRelease('E5', '16n', now + 0.1);
+          synth.triggerAttackRelease('G5', '16n', now + 0.2);
+          synth.triggerAttackRelease(['C6', 'E6', 'G6'], '4n', now + 0.32);
+        }
+      } catch (err) {
+        // An toàn khi audio context không sẵn sàng
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      const lbl = document.getElementById('soundLabel');
+      if (lbl) lbl.textContent = soundEnabled ? 'Âm thanh' : 'Đã tắt';
+      if (soundEnabled) playSound('click');
+      showToast(soundEnabled ? 'Đã bật âm thanh' : 'Đã tắt âm thanh', soundEnabled ? '🔊' : '🔇');
+    }
+
+    /* =====================================================================
+     * 2. BỘ VẼ HÌNH MINH HỌA SVG CHÍNH XÁC (ĐỒ VẬT, QUẢ CÂN, CÂN ĐĨA, CA ĐONG, CÂN ĐỒNG HỒ)
+     * ===================================================================== */
+
+    /**
+     * Vẽ icon đồ vật dạng SVG (tọa độ chuẩn 0..56 x 0..60 để đặt gọn lên đĩa cân/khay cân)
+     * @param {string} kind
+     */
+    function getItemSVG(kind) {
+      const icons = {
+        'mi-chinh': `
+          <rect x="6" y="10" width="44" height="44" rx="7" fill="#ffffff" stroke="#ef4444" stroke-width="2.5"/>
+          <path d="M6 17 L12 6 L44 6 L50 17 Z" fill="#fee2e2" stroke="#ef4444" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="11" y="21" width="34" height="16" rx="4" fill="#ef4444"/>
+          <text x="28" y="32" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="800" font-family="Be Vietnam Pro, sans-serif">MÌ CHÍNH</text>
+          <path d="M18 45 Q28 38 38 45" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="28" cy="48" r="2.2" fill="#facc15"/>
+        `,
+        'duong': `
+          <rect x="6" y="11" width="44" height="43" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <path d="M8 14 L14 6 L42 6 L48 14 Z" fill="#fde68a" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="11" y="23" width="34" height="15" rx="4" fill="#d97706"/>
+          <text x="28" y="33.5" text-anchor="middle" fill="#fff" font-size="8" font-weight="800" font-family="Be Vietnam Pro, sans-serif">ĐƯỜNG</text>
+          <circle cx="19" cy="45" r="2" fill="#ffffff"/>
+          <circle cx="28" cy="47" r="2" fill="#ffffff"/>
+          <circle cx="37" cy="45" r="2" fill="#ffffff"/>
+        `,
+        'muoi': `
+          <rect x="7" y="11" width="42" height="43" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+          <path d="M9 13 L15 6 L41 6 L47 13 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="11" y="23" width="34" height="15" rx="4" fill="#0284c7"/>
+          <text x="28" y="33.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800" font-family="Be Vietnam Pro, sans-serif">MUỐI</text>
+          <circle cx="22" cy="45" r="1.8" fill="#0369a1" opacity="0.4"/>
+          <circle cx="34" cy="46" r="1.8" fill="#0369a1" opacity="0.4"/>
+        `,
+        'hat-tieu': `
+          <rect x="10" y="15" width="36" height="39" rx="7" fill="#f5e6d3" stroke="#78350f" stroke-width="2.5"/>
+          <path d="M12 16 L17 9 L39 9 L44 16 Z" fill="#e7cfa9" stroke="#78350f" stroke-width="2"/>
+          <rect x="13" y="25" width="30" height="14" rx="3" fill="#78350f"/>
+          <text x="28" y="34.5" text-anchor="middle" fill="#fef3c7" font-size="6.8" font-weight="800" font-family="Be Vietnam Pro, sans-serif">HẠT TIÊU</text>
+          <circle cx="21" cy="45" r="1.8" fill="#451a03"/>
+          <circle cx="28" cy="47" r="1.8" fill="#451a03"/>
+          <circle cx="35" cy="45" r="1.8" fill="#451a03"/>
+        `,
+        'bot-canh': `
+          <rect x="6" y="11" width="44" height="43" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>
+          <path d="M9 13 L14 6 L42 6 L47 13 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+          <rect x="10" y="22" width="36" height="17" rx="4" fill="#ea580c"/>
+          <text x="28" y="29.5" text-anchor="middle" fill="#fff" font-size="6.5" font-weight="800" font-family="Be Vietnam Pro, sans-serif">BỘT</text>
+          <text x="28" y="36.5" text-anchor="middle" fill="#fff" font-size="6.5" font-weight="800" font-family="Be Vietnam Pro, sans-serif">CANH</text>
+          <circle cx="28" cy="46" r="2.8" fill="#22c55e"/>
+        `,
+        'bot-mi': `
+          <rect x="6" y="9" width="44" height="45" rx="7" fill="#fffbeb" stroke="#b45309" stroke-width="2.5"/>
+          <path d="M9 11 L15 5 L41 5 L47 11 Z" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+          <rect x="11" y="21" width="34" height="16" rx="4" fill="#b45309"/>
+          <text x="28" y="32" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="800" font-family="Be Vietnam Pro, sans-serif">BỘT MÌ</text>
+          <path d="M22 46 Q28 40 34 46" fill="none" stroke="#eab308" stroke-width="2.5"/>
+        `,
+        'gao': `
+          <path d="M12 18 Q28 11 44 18 L48 48 Q48 55 40 55 L16 55 Q8 55 8 48 Z" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+          <path d="M19 15 L15 7 L41 7 L37 15" fill="#e2e8f0" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="15" y="13" width="26" height="4.5" rx="2" fill="#ef4444"/>
+          <rect x="13" y="27" width="30" height="15" rx="4" fill="#16a34a"/>
+          <text x="28" y="37.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800" font-family="Be Vietnam Pro, sans-serif">GẠO</text>
+        `,
+        'keo': `
+          <rect x="8" y="12" width="40" height="41" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="2.5"/>
+          <path d="M10 13 L15 6 L41 6 L46 13 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
+          <rect x="12" y="22" width="32" height="16" rx="5" fill="#db2777"/>
+          <text x="28" y="33" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800" font-family="Be Vietnam Pro, sans-serif">KẸO</text>
+          <circle cx="19" cy="46" r="3" fill="#facc15"/>
+          <circle cx="28" cy="46" r="3" fill="#38bdf8"/>
+          <circle cx="37" cy="46" r="3" fill="#4ade80"/>
+        `,
+        'tao': `
+          <path d="M10 22 Q28 17 46 22 L49 48 Q49 55 41 55 L15 55 Q7 55 7 48 Z" fill="#ffffff" fill-opacity="0.7" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/>
+          <circle cx="21" cy="39" r="10" fill="#ef4444" stroke="#991b1b" stroke-width="1.8"/>
+          <circle cx="35" cy="39" r="10" fill="#dc2626" stroke="#991b1b" stroke-width="1.8"/>
+          <circle cx="28" cy="27" r="9" fill="#f87171" stroke="#991b1b" stroke-width="1.8"/>
+          <path d="M28 18 Q30 12 34 11" fill="none" stroke="#713f12" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="35" cy="14" rx="4.5" ry="2.5" transform="rotate(-25 35 14)" fill="#22c55e"/>
+          <circle cx="18" cy="35" r="2" fill="#fecaca"/>
+          <circle cx="25" cy="24" r="1.8" fill="#fecaca"/>
+        `,
+        'cam': `
+          <circle cx="17" cy="41" r="11" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
+          <circle cx="39" cy="41" r="11" fill="#f97316" stroke="#c2410c" stroke-width="2"/>
+          <circle cx="28" cy="26" r="11" fill="#fdba74" stroke="#c2410c" stroke-width="2"/>
+          <ellipse cx="28" cy="13" rx="5.5" ry="3" transform="rotate(-20 28 13)" fill="#16a34a"/>
+          <circle cx="25" cy="22" r="2" fill="#ffedd5"/>
+        `,
+        'sua': `
+          <rect x="13" y="16" width="30" height="39" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+          <path d="M13 17 L21 7 L35 7 L43 17 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="13" y="29" width="30" height="14" fill="#2563eb"/>
+          <text x="28" y="38.5" text-anchor="middle" fill="#fff" font-size="8" font-weight="800" font-family="Be Vietnam Pro, sans-serif">SỮA</text>
+          <path d="M36 7 L41 2" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+        `,
+        'buoi': `
+          <ellipse cx="28" cy="34" rx="20" ry="18" fill="#84cc16" stroke="#3f6212" stroke-width="2.5"/>
+          <path d="M28 16 Q29 8 33 6" fill="none" stroke="#713f12" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="21" cy="12" rx="6.5" ry="3.2" transform="rotate(-22 21 12)" fill="#22c55e" stroke="#15803d" stroke-width="1.2"/>
+          <circle cx="20" cy="29" r="3" fill="#d9f99d" opacity="0.7"/>
+          <circle cx="34" cy="40" r="1.5" fill="#4d7c0f" opacity="0.45"/>
+          <circle cx="24" cy="43" r="1.5" fill="#4d7c0f" opacity="0.45"/>
+          <circle cx="37" cy="28" r="1.5" fill="#4d7c0f" opacity="0.45"/>
+        `
+      };
+      return icons[kind] || icons['mi-chinh'];
+    }
+
+    /**
+     * Vẽ quả cân chuẩn bằng SVG với nhãn cực rõ, không thể nhầm 100g thành 1000g
+     * @param {string} label - ví dụ: '100 g', '500 g', '1 kg'
+     * @param {number} width - độ rộng cơ sở của quả cân
+     */
+    function getWeightSVG(label, width = 46) {
+      const isKg = label.includes('kg');
+      const isSmall = label === '10 g' || label === '20 g';
+      const w = isKg ? 54 : (isSmall ? 36 : width);
+      const h = isKg ? 52 : (isSmall ? 34 : 44);
+      const bodyTop = 14;
+      const fillTop = isKg ? '#b45309' : '#475569';
+      const fillBot = isKg ? '#78350f' : '#1e293b';
+      const stroke = isKg ? '#451a03' : '#0f172a';
+      const fontSize = label.length >= 5 ? (w < 42 ? 8.5 : 10.5) : 11.5;
+
+      return {
+        w,
+        h,
+        svg: `
+          <g>
+            <!-- Núm cầm quả cân -->
+            <ellipse cx="${w / 2}" cy="7" rx="${Math.max(7, w * 0.2)}" ry="5.5" fill="${fillTop}" stroke="${stroke}" stroke-width="2"/>
+            <rect x="${w / 2 - 4}" y="9" width="8" height="6" fill="${fillBot}"/>
+            <!-- Thân quả cân hình thang -->
+            <path d="M ${w * 0.16} ${bodyTop} L ${w * 0.84} ${bodyTop} L ${w - 2} ${h - 2} Q ${w - 1} ${h} ${w - 5} ${h} L 5 ${h} Q 1 ${h} 2 ${h - 2} Z"
+                  fill="${fillBot}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Ánh sáng bóng phía trên -->
+            <path d="M ${w * 0.2} ${bodyTop + 3} L ${w * 0.8} ${bodyTop + 3}" stroke="#ffffff" stroke-opacity="0.32" stroke-width="2" stroke-linecap="round"/>
+            <!-- Chữ nhãn khối lượng rõ nét -->
+            <text x="${w / 2}" y="${bodyTop + (h - bodyTop) * 0.64}" text-anchor="middle" fill="#ffffff"
+                  font-size="${fontSize}" font-weight="800" font-family="Nunito, Be Vietnam Pro, sans-serif">${label}</text>
+          </g>
+        `
+      };
+    }
+
+    /**
+     * Vẽ Cân Hai Đĩa SVG có tính góc nghiêng vật lý chính xác
+     * @param {Object} cfg - { leftItems, rightItems, tilt, uid }
+     */
+    function renderBalanceScale(cfg) {
+      const { leftItems = [], rightItems = [], tilt = 0, uid = 'sc' } = cfg;
+      const cx = 190;
+      const pivotY = 104;
+      const arm = 108;
+      const chainLen = 58;
+      const rad = (tilt * Math.PI) / 180;
+
+      // Tọa độ hai đầu đòn cân sau khi xoay
+      const lx = cx - arm * Math.cos(rad);
+      const ly = pivotY - arm * Math.sin(rad);
+      const rx = cx + arm * Math.cos(rad);
+      const ry = pivotY + arm * Math.sin(rad);
+
+      // Hàm xếp các vật/quả cân lên mặt đĩa sao cho căn giữa & không chồng lấp
+      function layoutPanContents(items, panX, panY) {
+        const rendered = items.map(it => {
+          if (it.type === 'weight') {
+            const g = getWeightSVG(it.label, it.w || 46);
+            return { w: g.w, h: g.h, inner: g.svg };
+          }
+          return { w: 54, h: 56, inner: getItemSVG(it.icon) };
+        });
+        const gap = 3;
+        const totalW = rendered.reduce((s, r) => s + r.w, 0) + Math.max(0, rendered.length - 1) * gap;
+        let curX = panX - totalW / 2;
+        return rendered.map(r => {
+          const x = curX;
+          const y = panY - r.h + 2;
+          curX += r.w + gap;
+          return `<g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">${r.inner}</g>`;
+        }).join('');
+      }
+
+      const lPanY = ly + chainLen;
+      const rPanY = ry + chainLen;
+
+      // Góc kim chỉ cân (nghiêng cùng đòn cân)
+      const needleAngle = tilt * 1.4;
+      const isBalanced = Math.abs(tilt) < 0.5;
+
+      return `
+        <svg viewBox="0 0 380 212" class="diagram-svg" role="img" aria-label="Cân hai đĩa">
+          <defs>
+            <linearGradient id="baseGrad_${uid}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#64748b"/>
+              <stop offset="100%" stop-color="#334155"/>
+            </linearGradient>
+            <linearGradient id="panGrad_${uid}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f8fafc"/>
+              <stop offset="100%" stop-color="#cbd5e1"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Đế cân phía dưới -->
+          <rect x="64" y="180" width="252" height="19" rx="9" fill="url(#baseGrad_${uid})" stroke="#1e293b" stroke-width="2"/>
+          <rect x="86" y="172" width="208" height="10" rx="5" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+
+          <!-- Trụ đứng trung tâm -->
+          <rect x="179" y="106" width="22" height="68" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+
+          <!-- Mặt đồng hồ cân bằng nhỏ ở trục giữa -->
+          <circle cx="${cx}" cy="138" r="19" fill="#ffffff" stroke="#334155" stroke-width="2.5"/>
+          <path d="M ${cx - 12} 134 A 12 12 0 0 1 ${cx + 12} 134" fill="none" stroke="#e2e8f0" stroke-width="3"/>
+          <line x1="${cx}" y1="121" x2="${cx}" y2="127" stroke="${isBalanced ? '#10b981' : '#94a3b8'}" stroke-width="3" stroke-linecap="round"/>
+          <!-- Kim chỉ thăng bằng -->
+          <g transform="translate(${cx}, 138) rotate(${needleAngle})">
+            <line x1="0" y1="4" x2="0" y2="-15" stroke="${isBalanced ? '#10b981' : '#ef4444'}" stroke-width="2.8" stroke-linecap="round"/>
+          </g>
+          <circle cx="${cx}" cy="138" r="3.5" fill="#1e293b"/>
+
+          <!-- Dây treo đĩa trái & đĩa phải (luôn thẳng đứng theo trọng lực) -->
+          <line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${(lx - 42).toFixed(1)}" y2="${lPanY.toFixed(1)}" stroke="#475569" stroke-width="2"/>
+          <line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${(lx + 42).toFixed(1)}" y2="${lPanY.toFixed(1)}" stroke="#475569" stroke-width="2"/>
+          <line x1="${rx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${(rx - 42).toFixed(1)}" y2="${rPanY.toFixed(1)}" stroke="#475569" stroke-width="2"/>
+          <line x1="${rx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${(rx + 42).toFixed(1)}" y2="${rPanY.toFixed(1)}" stroke="#475569" stroke-width="2"/>
+
+          <!-- Đòn cân chính -->
+          <line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${rx.toFixed(1)}" y2="${ry.toFixed(1)}" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+          <line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${rx.toFixed(1)}" y2="${ry.toFixed(1)}" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="${cx}" cy="${pivotY}" r="7.5" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="${cx}" cy="${pivotY}" r="3" fill="#fde047"/>
+          <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="4.5" fill="#475569" stroke="#0f172a" stroke-width="1.5"/>
+          <circle cx="${rx.toFixed(1)}" cy="${ry.toFixed(1)}" r="4.5" fill="#475569" stroke="#0f172a" stroke-width="1.5"/>
+
+          <!-- Đồ vật / Quả cân trên đĩa trái -->
+          ${layoutPanContents(leftItems, lx, lPanY)}
+
+          <!-- Đồ vật / Quả cân trên đĩa phải -->
+          ${layoutPanContents(rightItems, rx, rPanY)}
+
+          <!-- Đĩa cân trái -->
+          <path d="M ${(lx - 52).toFixed(1)} ${lPanY.toFixed(1)} L ${(lx + 52).toFixed(1)} ${lPanY.toFixed(1)} Q ${(lx + 42).toFixed(1)} ${(lPanY + 12).toFixed(1)} ${lx.toFixed(1)} ${(lPanY + 12).toFixed(1)} Q ${(lx - 42).toFixed(1)} ${(lPanY + 12).toFixed(1)} ${(lx - 52).toFixed(1)} ${lPanY.toFixed(1)} Z"
+                fill="url(#panGrad_${uid})" stroke="#334155" stroke-width="2"/>
+          <line x1="${(lx - 52).toFixed(1)}" y1="${lPanY.toFixed(1)}" x2="${(lx + 52).toFixed(1)}" y2="${lPanY.toFixed(1)}" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- Đĩa cân phải -->
+          <path d="M ${(rx - 52).toFixed(1)} ${rPanY.toFixed(1)} L ${(rx + 52).toFixed(1)} ${rPanY.toFixed(1)} Q ${(rx + 42).toFixed(1)} ${(rPanY + 12).toFixed(1)} ${rx.toFixed(1)} ${(rPanY + 12).toFixed(1)} Q ${(rx - 42).toFixed(1)} ${(rPanY + 12).toFixed(1)} ${(rx - 52).toFixed(1)} ${rPanY.toFixed(1)} Z"
+                fill="url(#panGrad_${uid})" stroke="#334155" stroke-width="2"/>
+          <line x1="${(rx - 52).toFixed(1)}" y1="${rPanY.toFixed(1)}" x2="${(rx + 52).toFixed(1)}" y2="${rPanY.toFixed(1)}" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- Nhãn nhỏ trạng thái thăng bằng -->
+          ${isBalanced
+            ? `<text x="${cx}" y="193" text-anchor="middle" fill="#a7f3d0" font-size="9" font-weight="800" font-family="Be Vietnam Pro, sans-serif">CÂN THĂNG BẰNG</text>`
+            : `<text x="${cx}" y="193" text-anchor="middle" fill="#fde68a" font-size="9" font-weight="800" font-family="Be Vietnam Pro, sans-serif">CÂN ĐANG NGHIÊNG</text>`
+          }
+        </svg>
+      `;
+    }
+
+    /**
+     * Vẽ Ca đong / Bình chia vạch SVG chính xác theo vạch chia
+     * @param {Object} cfg - { capacity, waterLevel, divisions, majorEvery, labelMode, useLiterTop, waterColor, cupLabel, revealTicks, uid }
+     */
+    function renderMeasuringCup(cfg) {
+      const {
+        capacity = 500,
+        waterLevel = 300,
+        divisions = 5,
+        majorEvery = 1,
+        labelMode = 'top-only', // 'all' | 'top-only' | 'major'
+        useLiterTop = false,
+        waterColor = '#22c55e',
+        cupLabel = '',
+        revealTicks = false,
+        uid = 'cup'
+      } = cfg;
+
+      const xLeft = 42;
+      const xRight = 148;
+      const yRim = 24;
+      const yTopMark = 46;     // Vị trí vạch max (capacity)
+      const yBottom = 186;    // Đáy ca (mức 0)
+      const usableH = yBottom - yTopMark;
+      const clampWater = Math.max(0, Math.min(capacity, waterLevel));
+      const waterY = yBottom - (clampWater / capacity) * usableH;
+
+      // Màu mặt thoáng & thân nước
+      const waterFill = waterColor;
+      const stepVal = capacity / divisions;
+
+      let ticksSVG = '';
+      for (let i = 1; i <= divisions; i++) {
+        const val = Math.round(i * stepVal);
+        const y = yBottom - (i / divisions) * usableH;
+        const isTop = i === divisions;
+        const isMajor = (i % majorEvery === 0) || isTop;
+        const tickLen = isMajor ? 24 : 13;
+
+        // Nét vạch
+        ticksSVG += `<line x1="${xRight - tickLen}" y1="${y.toFixed(1)}" x2="${xRight}" y2="${y.toFixed(1)}"
+                           stroke="${isMajor ? '#0f172a' : '#334155'}" stroke-width="${isMajor ? 2.4 : 1.7}" stroke-linecap="round"/>`;
+
+        // Quyết định hiện nhãn số
+        let showLabel = false;
+        let isHinted = false;
+        if (isTop) {
+          showLabel = true;
+        } else if (labelMode === 'all') {
+          showLabel = true;
+        } else if (labelMode === 'major' && isMajor) {
+          showLabel = true;
+        } else if (revealTicks && isMajor) {
+          showLabel = true;
+          isHinted = true;
+        }
+
+        if (showLabel) {
+          let txt = '';
+          if (isTop && useLiterTop && capacity === 1000) {
+            txt = '1 l';
+          } else if (isTop) {
+            txt = `${capacity} ml`;
+          } else {
+            txt = `${val}`;
+          }
+          const color = isHinted ? '#2563eb' : (isTop ? '#0f172a' : '#334155');
+          ticksSVG += `<text x="${xRight + 6}" y="${(y + 4).toFixed(1)}" fill="${color}" font-size="${isTop ? 13 : 11.5}"
+                             font-weight="${isTop || isHinted ? 800 : 700}" font-family="Nunito, Be Vietnam Pro, sans-serif">${txt}</text>`;
+          if (isHinted) {
+            // Vẽ nét chấm dẫn hướng khi bật gợi ý
+            ticksSVG += `<line x1="${xLeft + 3}" y1="${y.toFixed(1)}" x2="${xRight - tickLen - 2}" y2="${y.toFixed(1)}"
+                               stroke="#2563eb" stroke-width="1" stroke-dasharray="3,3" opacity="0.55"/>`;
+          }
+        }
+      }
+
+      // Hiện mốc 0 ở đáy khi bật tất cả nhãn hoặc gợi ý
+      if (labelMode === 'all' || revealTicks) {
+        ticksSVG += `<text x="${xRight + 6}" y="${yBottom + 4}" fill="#64748b" font-size="10.5" font-weight="700" font-family="Nunito, sans-serif">0</text>`;
+      }
+
+      // Đánh dấu mũi tên nhỏ chỉ mặt nước khi revealTicks
+      const waterCallout = revealTicks
+        ? `<line x1="16" y1="${waterY.toFixed(1)}" x2="${xLeft - 2}" y2="${waterY.toFixed(1)}" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+           <polygon points="${xLeft - 2},${waterY.toFixed(1)} ${xLeft - 9},${(waterY - 4).toFixed(1)} ${xLeft - 9},${(waterY + 4).toFixed(1)}" fill="#ef4444"/>`
+        : '';
+
+      return `
+        <svg viewBox="0 0 212 214" class="diagram-svg" style="max-width: 220px;" role="img" aria-label="Ca đong nước chia vạch">
+          <defs>
+            <clipPath id="cupClip_${uid}">
+              <path d="M ${xLeft} ${yRim} L ${xRight} ${yRim} L ${xRight} ${yBottom - 8} Q ${xRight} ${yBottom} ${xRight - 10} ${yBottom} L ${xLeft + 10} ${yBottom} Q ${xLeft} ${yBottom} ${xLeft} ${yBottom - 8} Z"/>
+            </clipPath>
+          </defs>
+
+          <!-- Bóng đổ dưới đáy ca -->
+          <ellipse cx="${(xLeft + xRight) / 2}" cy="193" rx="54" ry="7" fill="#cbd5e1" opacity="0.55"/>
+
+          <!-- Tay cầm ca đong bên phải -->
+          <path d="M ${xRight} 62 L ${xRight + 22} 62 Q ${xRight + 38} 62 ${xRight + 38} 82 L ${xRight + 38} 138 Q ${xRight + 38} 156 ${xRight + 20} 156 L ${xRight} 156"
+                fill="none" stroke="#94a3b8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.28"/>
+          <path d="M ${xRight - 1} 62 L ${xRight + 22} 62 Q ${xRight + 36} 62 ${xRight + 36} 82 L ${xRight + 36} 138 Q ${xRight + 36} 155 ${xRight + 20} 155 L ${xRight - 1} 155"
+                fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Nền kính mờ của ca -->
+          <path d="M ${xLeft - 10} ${yRim} L ${xLeft} ${yRim + 11} L ${xLeft} ${yBottom - 8} Q ${xLeft} ${yBottom} ${xLeft + 10} ${yBottom} L ${xRight - 10} ${yBottom} Q ${xRight} ${yBottom} ${xRight} ${yBottom - 8} L ${xRight} ${yRim} Z"
+                fill="#f0f9ff" fill-opacity="0.72"/>
+
+          <!-- Khối nước bên trong ca -->
+          <g clip-path="url(#cupClip_${uid})">
+            <rect x="${xLeft - 2}" y="${waterY.toFixed(1)}" width="${xRight - xLeft + 4}" height="${(yBottom - waterY + 4).toFixed(1)}"
+                  fill="${waterFill}" fill-opacity="0.78"/>
+            <!-- Mặt thoáng nước (đường mực chính xác tại waterY) -->
+            <line x1="${xLeft}" y1="${waterY.toFixed(1)}" x2="${xRight}" y2="${waterY.toFixed(1)}" stroke="#0f172a" stroke-opacity="0.35" stroke-width="1.5"/>
+            <ellipse cx="${(xLeft + xRight) / 2}" cy="${waterY.toFixed(1)}" rx="${(xRight - xLeft) / 2}" ry="4.5" fill="#ffffff" fill-opacity="0.36"/>
+          </g>
+
+          <!-- Vệt bóng kính phản chiếu dọc -->
+          <rect x="${xLeft + 9}" y="${yRim + 14}" width="8" height="140" rx="4" fill="#ffffff" opacity="0.45"/>
+
+          <!-- Viền ca đong (có mỏ rót bên trái) -->
+          <path d="M ${xLeft - 10} ${yRim} L ${xLeft} ${yRim + 12} L ${xLeft} ${yBottom - 8} Q ${xLeft} ${yBottom} ${xLeft + 10} ${yBottom} L ${xRight - 10} ${yBottom} Q ${xRight} ${yBottom} ${xRight} ${yBottom - 8} L ${xRight} ${yRim}"
+                fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Miệng ca -->
+          <ellipse cx="${(xLeft + xRight) / 2 - 2}" cy="${yRim}" rx="${(xRight - xLeft) / 2 + 2}" ry="4.5" fill="none" stroke="#475569" stroke-width="2.2"/>
+
+          <!-- Các vạch chia & nhãn số -->
+          ${ticksSVG}
+          ${waterCallout}
+
+          <!-- Tên ca (Ca A, Ca B, ...) nếu có -->
+          ${cupLabel ? `<text x="${(xLeft + xRight) / 2}" y="208" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="800" font-family="Be Vietnam Pro, sans-serif">${cupLabel}</text>` : ''}
+        </svg>
+      `;
+    }
+
+    /**
+     * Vẽ Cân đồng hồ (cân bàn lò xo) với mặt số tròn chuẩn xác
+     * @param {Object} cfg - { maxCapacity, majorStep, minorStep, value, item, topLabel, bodyColor, revealValue }
+     */
+    function renderDialScale(cfg) {
+      const {
+        maxCapacity = 1000,
+        majorStep = 100,
+        minorStep = 50,
+        value = 600,
+        item = 'cam',
+        topLabel = '1 kg',
+        bodyColor = '#10b981',
+        revealValue = false
+      } = cfg;
+
+      const cx = 120;
+      const cy = 154;
+      const r = 56;
+      let ticks = '';
+
+      const numMinor = Math.round(maxCapacity / minorStep);
+      for (let i = 0; i < numMinor; i++) {
+        const val = i * minorStep;
+        const isMajor = val % majorStep === 0;
+        const deg = (val / maxCapacity) * 360 - 90;
+        const rad = (deg * Math.PI) / 180;
+        const rOuter = r - 4;
+        const rInner = isMajor ? r - 14 : r - 9;
+
+        const x1 = cx + rOuter * Math.cos(rad);
+        const y1 = cy + rOuter * Math.sin(rad);
+        const x2 = cx + rInner * Math.cos(rad);
+        const y2 = cy + rInner * Math.sin(rad);
+
+        ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"
+                        stroke="${val === 0 ? '#0f172a' : (isMajor ? '#1e293b' : '#64748b')}"
+                        stroke-width="${isMajor ? 2.2 : 1.2}" stroke-linecap="round"/>`;
+
+        if (isMajor) {
+          const rTxt = r - 23;
+          const tx = cx + rTxt * Math.cos(rad);
+          const ty = cy + rTxt * Math.sin(rad);
+          let label = val === 0 ? topLabel : String(val);
+          // Nếu là cân 2 kg: in 200, 400... và 1 kg tại 1000
+          if (maxCapacity === 2000 && val === 1000) label = '1kg';
+          if (maxCapacity === 2000 && val === 0) label = '2kg';
+          const isTarget = revealValue && val === value;
+          ticks += `<text x="${tx.toFixed(1)}" y="${(ty + 3.2).toFixed(1)}" text-anchor="middle"
+                          fill="${isTarget ? '#dc2626' : (val === 0 ? '#0f172a' : '#334155')}"
+                          font-size="${val === 0 ? 7.8 : 7.5}" font-weight="${val === 0 || isTarget ? 900 : 700}"
+                          font-family="Nunito, Be Vietnam Pro, sans-serif">${label}</text>`;
+        }
+      }
+
+      // Góc quay kim chỉ chính xác
+      const needleDeg = (value / maxCapacity) * 360 - 90;
+      const nRad = (needleDeg * Math.PI) / 180;
+      const nx = cx + (r - 12) * Math.cos(nRad);
+      const ny = cy + (r - 12) * Math.sin(nRad);
+
+      return `
+        <svg viewBox="0 0 240 242" class="diagram-svg" style="max-width: 240px;" role="img" aria-label="Cân đồng hồ">
+          <!-- Bóng chân cân -->
+          <ellipse cx="${cx}" cy="231" rx="70" ry="7" fill="#cbd5e1" opacity="0.6"/>
+
+          <!-- Đồ vật đặt trên khay cân -->
+          <g transform="translate(92, 6)">
+            ${getItemSVG(item)}
+          </g>
+
+          <!-- Khay cân bằng inox -->
+          <path d="M 52 60 L 188 60 L 176 70 Q 120 74 64 70 Z" fill="#e2e8f0" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="108" y="70" width="24" height="16" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+
+          <!-- Thân cân hình chữ nhật bo góc -->
+          <path d="M 56 88 Q 56 82 68 82 L 172 82 Q 184 82 184 88 L 196 218 Q 196 226 184 226 L 56 226 Q 44 226 44 218 Z"
+                fill="${bodyColor}" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Đế nhựa tối màu -->
+          <rect x="44" y="216" width="152" height="11" rx="5" fill="#1e293b"/>
+
+          <!-- Mặt đồng hồ tròn -->
+          <circle cx="${cx}" cy="${cy}" r="${r + 4}" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+
+          <!-- Các vạch chia & số -->
+          ${ticks}
+
+          <!-- Nhãn nhỏ đơn vị 'gam' ở giữa mặt cân -->
+          <text x="${cx}" y="${cy + 18}" text-anchor="middle" fill="#94a3b8" font-size="8" font-weight="800" font-family="Be Vietnam Pro, sans-serif">gam (g)</text>
+
+          <!-- Kim đồng hồ màu đỏ -->
+          <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="${cx}" cy="${cy}" r="5.5" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
+          <circle cx="${cx}" cy="${cy}" r="2" fill="#ffffff"/>
+        </svg>
+      `;
+    }
+
+    /**
+     * Hàm điều phối vẽ hình minh họa cho một câu hỏi
+     * @param {Object} q - đối tượng câu hỏi
+     * @param {boolean} reveal - hiện gợi ý vạch chia ẩn hay không
+     * @param {string} suffix - hậu tố tránh trùng ID clipPath khi in/hiển thị đồng thời
+     */
+    function renderDiagram(q, reveal = false, suffix = '') {
+      const uid = `${q.id}${suffix}`;
+      if (q.diagram.kind === 'balance') {
+        return renderBalanceScale({ ...q.diagram, uid });
+      }
+      if (q.diagram.kind === 'cup') {
+        return renderMeasuringCup({ ...q.diagram, revealTicks: reveal, uid });
+      }
+      if (q.diagram.kind === 'dial') {
+        return renderDialScale({ ...q.diagram, revealValue: reveal });
+      }
+      if (q.diagram.kind === 'double-balance') {
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
+            <div class="bg-slate-50/70 rounded-2xl p-1.5 border border-slate-100">
+              ${renderBalanceScale({ ...q.diagram.leftScale, uid: uid + '_a' })}
+              <div class="text-center text-xs font-extrabold text-slate-600 -mt-1">${q.diagram.leftLabel}</div>
+            </div>
+            <div class="bg-slate-50/70 rounded-2xl p-1.5 border border-slate-100">
+              ${renderBalanceScale({ ...q.diagram.rightScale, uid: uid + '_b' })}
+              <div class="text-center text-xs font-extrabold text-slate-600 -mt-1">${q.diagram.rightLabel}</div>
+            </div>
+          </div>
+        `;
+      }
+      if (q.diagram.kind === 'double-cup') {
+        return `
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <div class="w-[150px] sm:w-[165px]">${renderMeasuringCup({ ...q.diagram.cup1, revealTicks: reveal, uid: uid + '_c1' })}</div>
+            <div class="w-[150px] sm:w-[165px]">${renderMeasuringCup({ ...q.diagram.cup2, revealTicks: reveal, uid: uid + '_c2' })}</div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    /* =====================================================================
+     * 3. NGÂN HÀNG 33 CÂU HỎI TỔNG HỢP TỪ SGK, VBT, NÂNG CAO & ĐỀ TRÊN MẠNG
+     * ===================================================================== */
+    const TABS = [
+      { id: 'tuong_tu', label: '🔥 Đề giống ảnh (HK1)', short: 'Giống ảnh', desc: '' },
+      { id: 'sgk',      label: '📘 Sách giáo khoa',     short: 'SGK',       desc: '' },
+      { id: 'vbt',      label: '📒 Vở bài tập',         short: 'VBT',       desc: '' },
+      { id: 'nang_cao', label: '🚀 Nâng cao & Web',     short: 'Nâng cao',  desc: '' },
+      { id: 'lab',      label: '🎮 Thực hành ảo',       short: 'Thực hành', desc: 'Thầy cô & học sinh tự đặt quả cân hoặc rót nước để khám phá trực quan!' },
+    ];
+
+    const QUESTIONS = [
+      // ----------------- TAB 1: TƯƠNG TỰ CÂU TRONG ẢNH -----------------
+      {
+        id: 'tt-1', tab: 'tuong_tu', type: 'balance', level: 'M1',
+        source: 'Mô phỏng câu gốc trong ảnh (HK1)',
+        prompt: 'Viết số và đơn vị đo vào chỗ chấm: Gói mì chính cân nặng ..........',
+        unitGroup: 'weight',
+        answer: { num: 100, unit: 'g' },
+        traps: [{ num: 1000, unit: 'g', msg: 'Cẩn thận bị lỗi giống trong ảnh! Đếm lại số chữ số 0 trên quả cân: là 100 g (một trăm gam), không phải 1000 g!' }],
+        hint: 'Hai đĩa cân đang thăng bằng. Hãy nhìn thật kỹ chữ số ghi trên quả cân bên đĩa trái (chỉ có 2 chữ số 0!).',
+        explain: 'Cân ở vị trí thăng bằng nên gói mì chính nặng đúng bằng quả cân bên trái: <strong>100 g</strong>.',
+        diagram: {
+          kind: 'balance', tilt: 0,
+          leftItems: [{ type: 'weight', label: '100 g' }],
+          rightItems: [{ type: 'item', icon: 'mi-chinh' }]
+        }
+      },
+      {
+        id: 'tt-2', tab: 'tuong_tu', type: 'cup', level: 'M1',
+        source: 'Mô phỏng câu gốc trong ảnh (HK1)',
+        prompt: 'Viết số và đơn vị đo vào chỗ chấm: Ca nước có ..........',
+        unitGroup: 'volume',
+        answer: { num: 300, unit: 'ml' },
+        traps: [{ num: 500, unit: 'ml', msg: 'Đừng mắc bẫy đọc nhầm nhãn 500 ml trên đỉnh ca nhé! Nước chưa đầy tới vạch trên cùng đâu — hãy đếm số khoảng chia!' }],
+        hint: 'Từ đáy (0) lên đến vạch 500 ml có tất cả 5 khoảng bằng nhau → mỗi khoảng là 500 : 5 = 100 ml. Đếm xem mặt nước đang ở vạch thứ mấy!',
+        explain: 'Ca 500 ml chia làm 5 khoảng đều nhau, mỗi vạch ứng với <strong>100 ml</strong>. Mực nước xanh ở vạch thứ 3 nên ca nước có <strong>300 ml</strong>.',
+        diagram: {
+          kind: 'cup', capacity: 500, waterLevel: 300, divisions: 5, labelMode: 'top-only', waterColor: '#22c55e'
+        }
+      },
+      {
+        id: 'tt-3', tab: 'tuong_tu', type: 'balance', level: 'M1',
+        source: 'Đề kiểm tra HK1 – Dạng tương tự',
+        prompt: 'Viết số và đơn vị đo vào chỗ chấm: Gói muối cân nặng ..........',
+        unitGroup: 'weight',
+        answer: { num: 200, unit: 'g' },
+        traps: [{ num: 2000, unit: 'g', msg: 'Dư một chữ số 0 rồi! Trên quả cân chỉ ghi 200 g.' }],
+        hint: 'Nhìn kỹ quả cân màu xám ở đĩa bên trái và nhớ ghi kèm đơn vị g.',
+        explain: 'Cân thăng bằng với quả cân <strong>200 g</strong> nên gói muối cân nặng <strong>200 g</strong>.',
+        diagram: {
+          kind: 'balance', tilt: 0,
+          leftItems: [{ type: 'weight', label: '200 g' }],
+          rightItems: [{ type: 'item', icon: 'muoi' }]
+        }
+      },
+      {
+        id: 'tt-4', tab: 'tuong_tu', type: 'cup', level: 'M1',
+        source: 'Đề kiểm tra HK1 – Dạng tương tự',
+        prompt: 'Viết số và đơn vị đo vào chỗ chấm: Ca nước có ..........',
+        unitGroup: 'volume',
+        answer: { num: 400, unit: 'ml' },
+        traps: [{ num: 500, unit: 'ml', msg: 'Còn thiếu 1 khoảng nữa mới đến vạch 500 ml nhé! Đếm lại từ đáy lên.' }],
+        hint: 'Ca chia thành 5 khoảng đều nhau (mỗi khoảng 100 ml). Mực nước thấp hơn vạch 500 ml đúng 1 vạch!',
+        explain: 'Mỗi khoảng ứng với 100 ml. Mực nước ở vạch thứ 4 (dưới 500 ml một vạch) nên có <strong>400 ml</strong>.',
+        diagram: {
+          kind: 'cup', capacity: 500, waterLevel: 400, divisions: 5, labelMode: 'top-only', waterColor: '#0ea5e9'
+        }
+      },
+      {
+        id: 'tt-5', tab: 'tuong_tu', type: 'balance', level: 'M1',
+        source: 'Đề kiểm tra HK1 – Dạng tương tự',
+        prompt: 'Viết số và đơn vị đo vào chỗ chấm: Gói đường cân nặng ..........',
+        unitGroup: 'weight',
+        answer: { num: 500, unit: 'g' },
+        traps: [{ num: 50, unit: 'g', msg: 'Thiếu một chữ số 0 rồi em ơi! Nhìn kỹ quả cân: 500 g.' }],
+        hint: 'Đĩa cân bên trái có 1 quả cân lớn. Đọc cẩn thận cả số và đơn vị gam (g).',
+        explain: 'Quả cân bên trái ghi <strong>500 g</strong> nên gói đường cân nặng <strong>500 g</strong>.',
+        diagram: {
+          kind: 'balance', tilt: 0,
+          leftItems: [{ type: 'weight', label: '500 g' }],
+          rightItems: [{ type: 'item', icon: 'duong' }]
+        }
+      },
+      {
+        id: 'tt-6', tab: 'tuong_tu', type: 'cup', level: 'M1',
+        source: 'Đề kiểm tra HK1 – Dạng tương tự',
+        prompt: 'Viết số và đơn vị đo vào chỗ chấm: Ca nước có ..........',
+        unitGroup: 'volume',
+        answer: { num: 200, unit: 'ml' },
+        traps: [{ num: 500, unit: 'ml', msg: 'Không phải 500 ml đâu — 500 ml chỉ là vạch đầy nhất trên đỉnh ca!' }],
+        hint: 'Mỗi khoảng là 500 : 5 = 100 ml. Đếm từ đáy lên xem mặt nước chạm vạch thứ mấy!',
+        explain: 'Mực nước nằm ở vạch thứ 2 từ đáy lên → 100 × 2 = <strong>200 ml</strong>.',
+        diagram: {
+          kind: 'cup', capacity: 500, waterLevel: 200, divisions: 5, labelMode: 'top-only', waterColor: '#14b8a6'
+        }
+      },
+      {
+        id: 'tt-7', tab: 'tuong_tu', type: 'balance', level: 'M1',
+        source: 'Đề kiểm tra HK1 – Chống nhầm g/kg',
+        prompt: 'Viết số và đơn vị đo vào chỗ chấm: Túi gạo cân nặng ..........',
+        unitGroup: 'weight',
+        answer: { num: 1, unit: 'kg', alts: [{ num: 1000, unit: 'g', note: 'Đúng rồi! 1000 g = 1 kg, nhưng trên quả cân ghi 1 kg nên viết gọn là 1 kg nhé.' }] },
+        traps: [{ num: 1, unit: 'g', msg: 'Sai đơn vị đo rồi! Quả cân màu đồng này ghi chữ kg (ki-lô-gam), không phải g (gam)!' }],
+        hint: 'Nhìn thật kỹ đơn vị in trên quả cân màu nâu đồng: là kg hay g?',
+        explain: 'Quả cân bên trái ghi <strong>1 kg</strong> nên túi gạo cân nặng <strong>1 kg</strong> (tương đương 1 000 g).',
+        diagram: {
+          kind: 'balance', tilt: 0,
+          leftItems: [{ type: 'weight', label: '1 kg' }],
+          rightItems: [{ type: 'item', icon: 'gao' }]
+        }
+      },
+      {
+        id: 'tt-8', tab: 'tuong_tu', type: 'cup', level: 'M2',
+        source: 'Đề kiểm tra HK1 – Ca 1 lít bẫy cực hay',
+        prompt: 'Viết số và đơn vị đo (theo ml) vào chỗ chấm: Bình nước có ..........',
+        unitGroup: 'volume',
+        answer: { num: 600, unit: 'ml' },
+        traps: [
+          { num: 1, unit: 'l', msg: '1 l là vạch đầy nhất ở đỉnh bình! Đếm lại số khoảng chia nhé.' },
+          { num: 300, unit: 'ml', msg: 'Bình này là 1 l = 1000 ml (KHÔNG phải 500 ml!). Nên mỗi khoảng là 1000 : 5 = 200 ml!' }
+        ],
+        hint: 'Đổi 1 l = 1 000 ml. Bình có 5 khoảng đều nhau → mỗi khoảng là 1 000 : 5 = 200 ml!',
+        explain: 'Đổi 1 l = 1 000 ml. Chia đều 5 vạch nên mỗi vạch ứng với <strong>200 ml</strong>. Mặt nước ở vạch thứ 3: 200 × 3 = <strong>600 ml</strong>.',
+        diagram: {
+          kind: 'cup', capacity: 1000, waterLevel: 600, divisions: 5, labelMode: 'top-only', useLiterTop: true, waterColor: '#3b82f6'
+        }
+      },
+
+      // ----------------- TAB 2: SÁCH GIÁO KHOA -----------------
+      {
+        id: 'sgk-1', tab: 'sgk', type: 'balance', level: 'M1',
+        source: 'SGK Toán 3 KNTT – Bài 31: Gam (tr.87, Bài 1a)',
+        prompt: 'Viết số và đơn vị đo thích hợp: Gói đường cân nặng ..........',
+        unitGroup: 'weight',
+        answer: { num: 500, unit: 'g' },
+        hint: 'Quan sát quả cân ở đĩa cân bên trái và ghi kèm đơn vị g.',
+        explain: 'Cân ở vị trí cân bằng, đĩa bên trái có quả cân <strong>500 g</strong> nên gói đường cân nặng <strong>500 g</strong>.',
+        diagram: {
+          kind: 'balance', tilt: 0,
+          leftItems: [{ type: 'weight', label: '500 g' }],
+          rightItems: [{ type: 'item', icon: 'duong' }]
+        }
+      },
+      {
+        id: 'sgk-2', tab: 'sgk', type: 'balance', level: 'M1',
+        source: 'SGK Toán 3 KNTT – Bài 31: Gam (tr.87, Bài 1b)',
+        prompt: 'Viết số và đơn vị đo thích hợp: Gói mì chính cân nặng ..........',
+        unitGroup: 'weight',
+        answer: { num: 150, unit: 'g' },
+        traps: [{ num: 100, unit: 'g', msg: 'Đĩa trái có TỚI 2 quả cân! Đừng quên cộng thêm quả cân 50 g nhé.' }],
+        hint: 'Cộng khối lượng cả 2 quả cân ở đĩa bên trái: 100 g + 50 g = ?',
+        explain: 'Hai quả cân bên trái nặng: 100 + 50 = 150 (g). Vậy gói mì chính cân nặng <strong>150 g</strong>.',
+        diagram: {
+          kind: 'balance', tilt: 0,
+          leftItems: [{ type: 'weight', label: '100 g' }, { type: 'weight', label: '50 g', w: 40 }],
+          rightItems: [{ type: 'item', icon: 'mi-chinh' }]
+        }
+      },
+      {
+        id: 'sgk-3', tab: 'sgk', type: 'balance', level: 'M1',
+        source: 'SGK Toán 3 KNTT – Bài 31: Gam (tr.87, Bài 1c)',
+        prompt: 'Viết số và đơn vị đo thích hợp: Gói hạt tiêu cân nặng ..........',
+        unitGroup: 'weight',
+        answer: { num: 40, unit: 'g' },
+        traps: [{ num: 20, unit: 'g', msg: 'Bên trái có 2 quả cân 20 g nên phải cộng lại nhé!' }],
+        hint: 'Có hai quả cân 20 g trên đĩa trái → 20 g + 20 g = ?',
+        explain: 'Hai quả cân bên trái nặng: 20 + 20 = 40 (g). Do đó gói hạt tiêu cân nặng <strong>40 g</strong>.',
+        diagram: {
+          kind: 'balance', tilt: 0,
+          leftItems: [{ type: 'weight', label: '20 g' }, { type: 'weight', label: '20 g' }],
+          rightItems: [{ type: 'item', icon: 'hat-tieu' }]
+        }
+      },
+      {
+        id: 'sgk-4', tab: 'sgk', type: 'balance', level: 'M1',
+        source: 'SGK Toán 3 KNTT – Bài 31: Gam (tr.87, Bài 1d)',
+        prompt: 'Viết số và đơn vị đo thích hợp: Gói muối cân nặng ..........',
+        unitGroup: 'weight',
+        answer: { num: 400, unit: 'g' },
+        traps: [{ num: 200, unit: 'g', msg: 'Có hai quả cân 200 g đứng cạnh nhau — hãy tính tổng nhé!' }],
+        hint: 'Tính tổng 2 quả cân ở đĩa bên trái: 200 g + 200 g = ?',
+        explain: 'Hai quả cân bên trái nặng: 200 + 200 = 400 (g). Vậy gói muối cân nặng <strong>400 g</strong>.',
+        diagram: {
+          kind: 'balance', tilt: 0,
+          leftItems: [{ type: 'weight', label: '200 g' }, { type: 'weight', label: '200 g' }],
+          rightItems: [{ type: 'item', icon: 'muoi' }]
+        }
+      },
+      {
+        id: 'sgk-5', tab: 'sgk', type: 'cup', level: 'M1',
+        source: 'SGK Toán 3 KNTT – Bài 32: Mi-li-lít (tr.89)',
+        prompt: 'Rót hết nước từ bình sang các ca. Hỏi Ca B có bao nhiêu nước? (Ghi cả số và đơn vị)',
+        unitGroup: 'volume',
+        answer: { num: 200, unit: 'ml' },
+        traps: [{ num: 500, unit: 'ml', msg: '500 ml là ca A (ca đầy)! Hãy đếm vạch của Ca B nhé.' }],
+        hint: 'Ca 500 ml chia làm 5 vạch nên mỗi vạch ứng với 100 ml. Ca B có 2 vạch nước.',
+        explain: 'Mỗi vạch ứng với 500 : 5 = 100 (ml). Lượng nước ở Ca B chứa 2 vạch nên Ca B có <strong>200 ml</strong>.',
+        diagram: {
+          kind: 'cup', capacity: 500, waterLevel: 200, divisions: 5, labelMode: 'top-only', waterColor: '#38bdf8', cupLabel: 'Ca B'
+        }
+      },
+      {
+        id: 'sgk-6', tab: 'sgk', type: 'cup', level: 'M1',
+        source: 'SGK Toán 3 KNTT – Bài 32: Mi-li-lít (tr.89)',
+        prompt: 'Hỏi Ca C có bao nhiêu nước? (Ghi cả số và đơn vị)',
+        unitGroup: 'volume',
+        answer: { num: 300, unit: 'ml' },
+        hint: 'Đếm số vạch nước trong Ca C (mỗi vạch 100 ml).',
+        explain: 'Lượng nước trong Ca C đến vạch thứ 3 nên Ca C có <strong>300 ml</strong>.',
+        diagram: {
+          kind: 'cup', capacity: 500, waterLevel: 300, divisions: 5, labelMode: 'top-only', waterColor: '#0ea5e9', cupLabel: 'Ca C'
+        }
+      },
+      {
+        id: 'sgk-7', tab: 'sgk', type: 'cup', level: 'M1',
+        source: 'SGK Toán 3 Cánh Diều – Mi-li-lít (tr.97, Bài 1)',
+        prompt: 'Bình A đang chứa bao nhiêu mi-li-lít nước? (Ghi cả số và đơn vị)',
+        unitGroup: 'volume',
+        answer: { num: 400, unit: 'ml' },
+        hint: 'Bình A có ghi đủ số từng vạch 100 ml. Nhìn ngang mực nước!',
+        explain: 'Mực nước ở đúng vạch số 400 nên Bình A chứa <strong>400 ml</strong>.',
+        diagram: {
+          kind: 'cup', capacity: 500, waterLevel: 400, divisions: 5, labelMode: 'all', waterColor: '#06b6d4', cupLabel: 'Bình A'
+        }
+      },
+      {
+        id: 'sgk-8', tab: 'sgk', type: 'cup', level: 'M2',
+        source: 'SGK Toán 3 Cánh Diều – Mi-li-lít (tr.97, Bài 1)',
+        prompt: 'Bình B đang chứa bao nhiêu nước? (Chú ý các vạch nhỏ ở giữa!)',
+        unitGroup: 'volume',
+        answer: { num: 150, unit: 'ml' },
+        traps: [{ num: 200, unit: 'ml', msg: 'Mặt nước nằm ở vạch nhỏ DƯỚI 200 (chính giữa 100 và 200) đó!' }],
+        hint: 'Giữa vạch 100 và 200 có 1 vạch nhỏ nằm chính giữa → giá trị mỗi vạch nhỏ là 50 ml!',
+        explain: 'Mực nước ở chính giữa vạch 100 ml và 200 ml → Bình B chứa <strong>150 ml</strong>.',
+        diagram: {
+          kind: 'cup', capacity: 500, waterLevel: 150, divisions: 10, majorEvery: 2, labelMode: 'major', waterColor: '#22c55e', cupLabel: 'Bình B'
+        }
+      },
+      {
+        id: 'sgk-9', tab: 'sgk', type: 'cup', level: 'M1',
+        source: 'SGK Toán 3 CTST – Tập 2, Mi-li-lít (tr.24–25)',
+        prompt: 'Viết số và đơn vị đo: Bình D đang chứa bao nhiêu nước?',
+        unitGroup: 'volume',
+        answer: { num: 600, unit: 'ml' },
+        hint: 'Bình tối đa 1 l (1 000 ml), mỗi vạch chính là 200 ml và vạch nhỏ là 100 ml.',
+        explain: 'Mực nước chạm đúng vạch 600 nên Bình D chứa <strong>600 ml</strong>. (Mở rộng: kết hợp Bình A 900 ml + Bình D 600 ml = Bình B 700 ml + Bình C 800 ml = 1 500 ml).',
+        diagram: {
+          kind: 'cup', capacity: 1000, waterLevel: 600, divisions: 10, majorEvery: 2, labelMode: 'major', useLiterTop: true, waterColor: '#6366f1', cupLabel: 'Bình D'
+        }
+      },
+
+      // ----------------- TAB 3: VỞ BÀI TẬP -----------------
+      {
+        id: 'vbt-1', tab: 'vbt', type: 'balance', level: 'M1',
+        source: 'VBT Toán 3 KNTT – Bài 31: Gam (tr.78)',
+        prompt: 'Viết số và đơn vị đo vào chỗ chấm: Gói mì chính cân nặng ..........',
+        unitGroup: 'weight',
+        answer: { num: 120, unit: 'g' },
+        hint: 'Đĩa cân trái gồm 2 quả cân: 100 g và 20 g. Em cộng lại nhé!',
+        explain: '100 g + 20 g = <strong>120 g</strong>. Vậy gói mì chính cân nặng <strong>120 g</strong>.',
+        diagram: {
+          kind: 'balance', tilt: 0,
+          leftItems: [{ type: 'weight', label: '100 g' }, { type: 'weight', label: '20 g' }],
+          rightItems: [{ type: 'item', icon: 'mi-chinh' }]
+        }
+      },
+      {
+        id: 'vbt-2', tab: 'vbt', type: 'balance', level: 'M1',
+        source: 'VBT Toán 3 KNTT – Bài 31: Gam (tr.78)',
+        prompt: 'Viết số và đơn vị đo vào chỗ chấm: Gói bột canh cân nặng ..........',
+        unitGroup: 'weight',
+        answer: { num: 300, unit: 'g' },
+        hint: 'Cộng 2 quả cân trên đĩa trái: 200 g + 100 g.',
+        explain: '200 g + 100 g = <strong>300 g</strong>. Gói bột canh cân nặng <strong>300 g</strong>.',
+        diagram: {
+          kind: 'balance', tilt: 0,
+          leftItems: [{ type: 'weight', label: '200 g' }, { type: 'weight', label: '100 g' }],
+          rightItems: [{ type: 'item', icon: 'bot-canh' }]
+        }
+      },
+      {
+        id: 'vbt-3', tab: 'vbt', type: 'dial', level: 'M1',
+        source: 'VBT Toán 3 KNTT – Bài 31: Gam (tr.78)',
+        prompt: 'Đọc cân đồng hồ: Ba quả cam cân nặng ..........',
+        unitGroup: 'weight',
+        answer: { num: 600, unit: 'g' },
+        hint: 'Quan sát kim đỏ trên mặt cân đang chỉ đúng vào con số nào?',
+        explain: 'Kim đồng hồ chỉ đúng vạch số 600 nên ba quả cam cân nặng <strong>600 g</strong>.',
+        diagram: {
+          kind: 'dial', maxCapacity: 1000, majorStep: 100, minorStep: 50, value: 600, item: 'cam', topLabel: '1 kg', bodyColor: '#10b981'
+        }
+      },
+      {
+        id: 'vbt-4', tab: 'vbt', type: 'dial', level: 'M2',
+        source: 'VBT Toán 3 KNTT – Bài 31: Gam (tr.78)',
+        prompt: 'Đọc cân đồng hồ: Hộp sữa cân nặng .......... (nhìn vạch nhỏ giữa 200 và 300!)',
+        unitGroup: 'weight',
+        answer: { num: 250, unit: 'g' },
+        traps: [
+          { num: 200, unit: 'g', msg: 'Kim đã vượt qua vạch 200 rồi! Nhìn vạch nhỏ ở chính giữa 200 và 300.' },
+          { num: 300, unit: 'g', msg: 'Kim chưa tới vạch 300 đâu — nó dừng ngay ở vạch giữa!' }
+        ],
+        hint: 'Mỗi vạch nhỏ trên mặt cân ứng với 50 g. Kim đỏ nằm chính giữa 200 và 300.',
+        explain: 'Kim nằm chính giữa số 200 và số 300 nên hộp sữa cân nặng <strong>250 g</strong>.',
+        diagram: {
+          kind: 'dial', maxCapacity: 1000, majorStep: 100, minorStep: 50, value: 250, item: 'sua', topLabel: '1 kg', bodyColor: '#3b82f6'
+        }
+      },
+      {
+        id: 'vbt-5', tab: 'vbt', type: 'cup', level: 'M1',
+        source: 'VBT Toán 3 KNTT – Bài 32: Mi-li-lít (tr.80)',
+        prompt: 'Rót hết 1 l nước sang 3 ca. Nhìn hình vẽ, Ca B có ..........',
+        unitGroup: 'volume',
+        answer: { num: 400, unit: 'ml' },
+        traps: [{ num: 500, unit: 'ml', msg: 'Ca B chưa đầy đến miệng 500 ml đâu — thiếu mất 1 khoảng đấy!' }],
+        hint: 'Ca chia thành 5 khoảng bằng nhau, mỗi khoảng 100 ml. Mặt nước cách đỉnh 1 khoảng.',
+        explain: 'Ca B chứa 4 vạch nước (4 × 100 = 400 ml) nên Ca B có <strong>400 ml</strong>.',
+        diagram: {
+          kind: 'cup', capacity: 500, waterLevel: 400, divisions: 5, labelMode: 'top-only', waterColor: '#0284c7', cupLabel: 'Ca B'
+        }
+      },
+      {
+        id: 'vbt-6', tab: 'vbt', type: 'cup', level: 'M1',
+        source: 'VBT Toán 3 KNTT – Bài 32: Mi-li-lít (tr.80)',
+        prompt: 'Tiếp bài trên: Hỏi Ca C có ..........',
+        unitGroup: 'volume',
+        answer: { num: 100, unit: 'ml' },
+        traps: [{ num: 500, unit: 'ml', msg: 'Bẫy nhãn 500 ml kìa! Ca C chỉ có đúng 1 vạch nước ở sát đáy thôi.' }],
+        hint: 'Đếm từ đáy lên: mặt nước chỉ ở vạch đầu tiên!',
+        explain: 'Ca C chứa 1 vạch (mỗi vạch 100 ml) nên có <strong>100 ml</strong>. (Kiểm tra tổng 3 ca: 500 + 400 + 100 = 1 000 ml = 1 l).',
+        diagram: {
+          kind: 'cup', capacity: 500, waterLevel: 100, divisions: 5, labelMode: 'top-only', waterColor: '#0ea5e9', cupLabel: 'Ca C'
+        }
+      },
+      {
+        id: 'vbt-7', tab: 'vbt', type: 'dial', level: 'M1',
+        source: 'VBT Toán 3 Cánh Diều – Thực hành cân đo',
+        prompt: 'Đọc cân đồng hồ: Túi táo đặt trên đĩa cân nặng ..........',
+        unitGroup: 'weight',
+        answer: { num: 800, unit: 'g' },
+        hint: 'Nhìn kim đỏ chỉ đúng vào con số nào trên mặt cân?',
+        explain: 'Kim đồng hồ chỉ đúng vạch số 800 nên túi táo cân nặng <strong>800 g</strong>.',
+        diagram: {
+          kind: 'dial', maxCapacity: 1000, majorStep: 100, minorStep: 50, value: 800, item: 'tao', topLabel: '1 kg', bodyColor: '#f59e0b'
+        }
+      },
+      {
+        id: 'vbt-8', tab: 'vbt', type: 'cup', level: 'M2',
+        source: 'VBT Toán 3 CTST – Tập 2 (Chia 4 khoảng)',
+        prompt: 'Ca đong có 4 khoảng chia đều nhau. Mực nước trong ca là .......... (ghi theo ml)',
+        unitGroup: 'volume',
+        answer: { num: 750, unit: 'ml' },
+        traps: [
+          { num: 600, unit: 'ml', msg: 'Hãy đếm SỐ KHOẢNG chia! Ở đây chỉ có 4 khoảng đều (1 000 : 4 = 250 ml mỗi vạch), không phải 5 khoảng!' },
+          { num: 1, unit: 'l', msg: 'Chưa đầy tới vạch 1 l trên đỉnh đâu!' }
+        ],
+        hint: 'Đổi 1 l = 1 000 ml. Có 4 khoảng đều nhau → mỗi khoảng là 1 000 : 4 = 250 ml!',
+        explain: 'Mỗi vạch ứng với 250 ml (250, 500, 750, 1 000 ml). Mực nước ở vạch thứ 3 nên có 250 × 3 = <strong>750 ml</strong>.',
+        diagram: {
+          kind: 'cup', capacity: 1000, waterLevel: 750, divisions: 4, labelMode: 'top-only', useLiterTop: true, waterColor: '#8b5cf6'
+        }
+      },
+
+      // ----------------- TAB 4: NÂNG CAO & ĐỀ TRÊN MẠNG -----------------
+      {
+        id: 'nc-1', tab: 'nang_cao', type: 'advanced', level: 'M3',
+        source: 'Vở nâng cao Toán 3 – Cân đĩa 2 bên có quả cân',
+        prompt: 'Cân thăng bằng. Đĩa trái có gói kẹo và quả cân 100 g. Hỏi gói kẹo cân nặng ..........',
+        unitGroup: 'weight',
+        answer: { num: 400, unit: 'g' },
+        traps: [
+          { num: 500, unit: 'g', msg: 'Khoan đã! Trên đĩa trái CÒN có thêm quả cân 100 g đi kèm gói kẹo! Ta phải trừ đi 100 g.' },
+          { num: 600, unit: 'g', msg: 'Cân đang bằng nhau mà — gói kẹo phải NHẸ HƠN 500 g chứ! Làm phép trừ 500 - 100 nhé.' }
+        ],
+        hint: 'Khối lượng gói kẹo + 100 g = 500 g. Vậy gói kẹo = 500 g − 100 g.',
+        explain: 'Vì cân thăng bằng nên: Gói kẹo + 100 g = 500 g → Gói kẹo cân nặng: 500 − 100 = <strong>400 g</strong>.',
+        diagram: {
+          kind: 'balance', tilt: 0,
+          leftItems: [{ type: 'item', icon: 'keo' }, { type: 'weight', label: '100 g', w: 40 }],
+          rightItems: [{ type: 'weight', label: '500 g' }]
+        }
+      },
+      {
+        id: 'nc-2', tab: 'nang_cao', type: 'advanced', level: 'M3',
+        source: 'Vở nâng cao Toán 3 – Cân đĩa nâng cao',
+        prompt: 'Quan sát hình cân thăng bằng. Túi táo cân nặng ..........',
+        unitGroup: 'weight',
+        answer: { num: 650, unit: 'g' },
+        traps: [{ num: 700, unit: 'g', msg: '700 g là tổng của túi táo VÀ quả cân 50 g! Em nhớ trừ 50 g nhé.' }],
+        hint: 'Bước 1: Cộng đĩa phải (500 + 200 = 700 g). Bước 2: Trừ quả cân 50 g ở đĩa trái!',
+        explain: 'Đĩa phải nặng: 500 + 200 = 700 (g). Túi táo nặng: 700 − 50 = <strong>650 g</strong>.',
+        diagram: {
+          kind: 'balance', tilt: 0,
+          leftItems: [{ type: 'item', icon: 'tao' }, { type: 'weight', label: '50 g', w: 38 }],
+          rightItems: [{ type: 'weight', label: '500 g' }, { type: 'weight', label: '200 g', w: 42 }]
+        }
+      },
+      {
+        id: 'nc-3', tab: 'nang_cao', type: 'advanced', level: 'M2',
+        source: 'Đề luyện tập trên mạng (VnDoc / VietJack)',
+        prompt: 'Cân đồng hồ giới hạn 2 kg. Hỏi quả bưởi cân nặng .......... (theo đơn vị g)',
+        unitGroup: 'weight',
+        answer: { num: 1200, unit: 'g', alts: [{ num: 1, unit: 'kg', note: 'Gần đúng nhưng chưa đủ phần lẻ 200 g!' }] },
+        traps: [{ num: 200, unit: 'g', msg: 'Kim đã quay QUÁ mốc 1 kg (= 1 000 g) rồi thêm 200 g nữa!' }],
+        hint: 'Kim đã đi qua mốc 1 kg (1 000 g) và chỉ đúng vào vạch 1200 (1 kg 200 g).',
+        explain: 'Mặt cân 2 kg: từ 0 qua 1 kg đến vạch tiếp theo là <strong>1200 g</strong> (hay 1 kg 200 g).',
+        diagram: {
+          kind: 'dial', maxCapacity: 2000, majorStep: 200, minorStep: 100, value: 1200, item: 'buoi', topLabel: '2kg', bodyColor: '#6366f1'
+        }
+      },
+      {
+        id: 'nc-4', tab: 'nang_cao', type: 'advanced', level: 'M2',
+        source: 'Đề thi nâng cao Toán 3 – Chia 4 vạch lẻ',
+        prompt: 'Ca đong 200 ml chia làm 4 khoảng bằng nhau. Hỏi lượng nước trong ca là ..........',
+        unitGroup: 'volume',
+        answer: { num: 150, unit: 'ml' },
+        traps: [{ num: 200, unit: 'ml', msg: '200 ml là vạch trên cùng! Hãy tính giá trị mỗi vạch: 200 : 4 = 50 ml.' }],
+        hint: 'Tính 1 vạch ứng với bao nhiêu: 200 : 4 = 50 ml. Nước đang ở vạch thứ 3!',
+        explain: 'Mỗi khoảng chia ứng với 200 : 4 = 50 (ml). Nước ở vạch thứ 3 nên có: 50 × 3 = <strong>150 ml</strong>.',
+        diagram: {
+          kind: 'cup', capacity: 200, waterLevel: 150, divisions: 4, labelMode: 'top-only', waterColor: '#f59e0b'
+        }
+      },
+      {
+        id: 'nc-5', tab: 'nang_cao', type: 'advanced', level: 'M2',
+        source: 'Đề mở rộng HK1 – Đọc vạch phụ 50 ml',
+        prompt: 'Ca đong có các vạch chính (100, 200, ...) và vạch nhỏ ở giữa. Ca nước có ..........',
+        unitGroup: 'volume',
+        answer: { num: 350, unit: 'ml' },
+        traps: [
+          { num: 300, unit: 'ml', msg: 'Nhìn sát mặt nước! Nước cao hơn vạch 300 một vạch nhỏ (50 ml).' },
+          { num: 400, unit: 'ml', msg: 'Nước chưa lên tới vạch 400 đâu!' }
+        ],
+        hint: 'Mỗi vạch nhỏ giữa 2 số tròn trăm là 50 ml. Mặt nước nằm giữa 300 và 400.',
+        explain: 'Mực nước nằm chính giữa 300 ml và 400 ml → ca nước có <strong>350 ml</strong>.',
+        diagram: {
+          kind: 'cup', capacity: 500, waterLevel: 350, divisions: 10, majorEvery: 2, labelMode: 'major', waterColor: '#ec4899'
+        }
+      },
+      {
+        id: 'nc-6', tab: 'nang_cao', type: 'advanced', level: 'M3',
+        source: 'SGK KNTT tr.87 + Mở rộng 2 bước',
+        prompt: 'Túi táo cân nặng HƠN gói bột mì bao nhiêu? (Ghi số và đơn vị đo)',
+        unitGroup: 'weight',
+        answer: { num: 250, unit: 'g' },
+        traps: [{ num: 750, unit: 'g', msg: '750 g là tổng cân nặng của cả hai! Đề hỏi túi táo nặng HƠN gói bột mì bao nhiêu.' }],
+        hint: 'Bước 1: Tìm cân nặng túi táo (500 g) và gói bột mì (200 g + 50 g = 250 g). Bước 2: Làm phép trừ!',
+        explain: 'Túi táo nặng 500 g. Gói bột mì nặng 200 + 50 = 250 (g). Túi táo nặng hơn gói bột mì là: 500 − 250 = <strong>250 g</strong>.',
+        diagram: {
+          kind: 'double-balance',
+          leftLabel: 'Túi táo',
+          leftScale: { tilt: 0, leftItems: [{ type: 'weight', label: '500 g' }], rightItems: [{ type: 'item', icon: 'tao' }] },
+          rightLabel: 'Gói bột mì',
+          rightScale: { tilt: 0, leftItems: [{ type: 'weight', label: '200 g' }, { type: 'weight', label: '50 g', w: 38 }], rightItems: [{ type: 'item', icon: 'bot-mi' }] }
+        }
+      },
+      {
+        id: 'nc-7', tab: 'nang_cao', type: 'advanced', level: 'M3',
+        source: 'VBT KNTT tr.80 & Đề kiểm tra online',
+        prompt: 'Một phích nước ban đầu có 1 l nước. Sau khi rót ra 2 ca như hình vẽ, trong phích CÒN LẠI ..........',
+        unitGroup: 'volume',
+        answer: { num: 500, unit: 'ml' },
+        hint: 'Đổi 1 l = 1 000 ml. Đọc lượng nước Ca 1 (300 ml) và Ca 2 (200 ml), cộng lại rồi lấy 1 000 ml trừ đi!',
+        explain: 'Đổi 1 l = 1 000 ml. Ca 1 có 300 ml, Ca 2 có 200 ml → tổng đã rót: 300 + 200 = 500 (ml). Còn lại trong phích: 1 000 − 500 = <strong>500 ml</strong>.',
+        diagram: {
+          kind: 'double-cup',
+          cup1: { capacity: 500, waterLevel: 300, divisions: 5, labelMode: 'top-only', waterColor: '#0ea5e9', cupLabel: 'Ca 1' },
+          cup2: { capacity: 500, waterLevel: 200, divisions: 5, labelMode: 'top-only', waterColor: '#22c55e', cupLabel: 'Ca 2' }
+        }
+      },
+      {
+        id: 'nc-8', tab: 'nang_cao', type: 'advanced', level: 'M3',
+        source: 'Toán tư duy – Giaitoan.com & VBT KNTT tr.112',
+        mode: 'mcq',
+        prompt: 'Có 1 cân hai đĩa, 1 quả cân 5 kg và 1 quả cân 2 kg. Chỉ dùng 1 lần cân, cách nào lấy được đúng 3 kg gạo từ bao gạo to?',
+        options: [
+          { key: 'A', text: 'Đặt cả 2 quả cân 5 kg và 2 kg lên đĩa trái, đổ gạo lên đĩa phải đến khi cân bằng.' },
+          { key: 'B', text: 'Đặt quả cân 5 kg lên đĩa trái; đặt quả cân 2 kg cùng với gạo lên đĩa phải sao cho cân thăng bằng.' },
+          { key: 'C', text: 'Đặt quả cân 5 kg lên đĩa phải và đổ gạo bằng một nửa quả cân 2 kg.' },
+          { key: 'D', text: 'Không thể lấy được 3 kg gạo chỉ trong 1 lần cân.' },
+        ],
+        answerKey: 'B',
+        hint: '5 kg − 2 kg = 3 kg! Để trừ khối lượng, ta phải đặt quả cân 2 kg cùng đĩa với phần gạo cần lấy.',
+        explain: 'Khi cân thăng bằng: <strong>Đĩa trái = 5 kg</strong>, <strong>Đĩa phải = 2 kg + gạo</strong> → Lượng gạo cân được = 5 kg − 2 kg = <strong>3 kg</strong>!',
+        diagram: {
+          kind: 'balance', tilt: 0,
+          leftItems: [{ type: 'weight', label: '5 kg' }],
+          rightItems: [{ type: 'weight', label: '2 kg' }, { type: 'item', icon: 'gao' }]
+        }
+      }
+    ];
+
+    /* =====================================================================
+     * 4. TRẠNG THÁI ỨNG DỤNG & LƯU LOCALSTORAGE
+     * ===================================================================== */
+    const STORAGE_KEY = 'toan_3a10_gam_ml_v1';
+    let state = {
+      activeTab: 'tuong_tu',
+      filter: 'all',
+      examMode: false,      // true = ẩn nút gợi ý
+      studentName: '',
+      diagOpen: true,
+      answers: {},          // { [qId]: { status: 'correct'|'wrong'|'missing_unit'|'wrong_unit', value: string, msg: string, revealed: bool } }
+      streak: 0,
+      score: 0
+    };
+
+    // Trạng thái riêng cho Phòng thực hành ảo
+    let labState = {
+      leftWeights: [100],
+      rightItemWeight: 100,
+      rightItemIcon: 'mi-chinh',
+      rightWeights: [],
+      cupCapacity: 500,
+      cupDivisions: 5,
+      cupWater: 300,
+      cupHideMiddle: true
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.answers = parsed.answers || {};
+          state.studentName = parsed.studentName || '';
+          state.streak = parsed.streak || 0;
+          state.score = parsed.score || 0;
+        }
+      } catch (e) {
+        // Bỏ qua lỗi lưu trữ cục bộ
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
+          studentName: state.studentName,
+          streak: state.streak,
+          score: state.score
+        }));
+      } catch (e) {
+        // Bỏ qua lỗi lưu trữ cục bộ
+      }
+    }
+
+    function saveStudentName(val) {
+      state.studentName = val;
+      saveState();
+    }
+
+    /* =====================================================================
+     * 5. BỘ PHÂN TÍCH ĐÁP ÁN THÔNG MINH (BẮT LỖI SỐ + ĐƠN VỊ)
+     * ===================================================================== */
+
+    /**
+     * Chuẩn hóa và tách số + đơn vị từ chuỗi học sinh nhập
+     * Hỗ trợ: "100 g", "100g", "1 000 g", "1.000 ml", "1 lít", "300 gam"...
+     */
+    function parseMeasurement(raw) {
+      let s = (raw || '').trim().toLowerCase();
+      if (!s) return { empty: true, num: null, unit: null };
+
+      // Chuyển tên tiếng Việt sang ký hiệu chuẩn
+      s = s.replace(/mi[\s-]*li[\s-]*l[ií]t/g, 'ml')
+           .replace(/ki[\s-]*l[oô][\s-]*gam|kilogam/g, 'kg')
+           .replace(/l[ií]t|lit/g, 'l')
+           .replace(/gam/g, 'g')
+           .replace(/,/g, '.');
+
+      // Hỗ trợ dạng "1 kg 200 g" -> quy đổi nếu cần
+      const compoundMatch = s.match(/^(\d+)\s*kg\s*(\d+)\s*g$/);
+      if (compoundMatch) {
+        const totalG = parseInt(compoundMatch[1], 10) * 1000 + parseInt(compoundMatch[2], 10);
+        return { empty: false, num: totalG, unit: 'g', isCompound: true, original: raw };
+      }
+
+      // Xóa khoảng trắng / dấu chấm ngăn cách hàng nghìn: "1 000 g" -> "1000g"
+      s = s.replace(/(\d)[\s.]+(?=\d{3}\b)/g, '$1');
+
+      const m = s.match(/^(\d+)\s*([a-z]+)?$/);
+      if (!m) {
+        return { empty: false, num: null, unit: null, invalid: true, original: raw };
+      }
+      return {
+        empty: false,
+        num: parseInt(m[1], 10),
+        unit: m[2] || null,
+        original: raw
+      };
+    }
+
+    /**
+     * Kiểm tra đáp án câu hỏi điền số & đơn vị đo
+     */
+    function checkQuestion(qId) {
+      const q = QUESTIONS.find(x => x.id === qId);
+      if (!q) return;
+
+      const inputEl = document.getElementById(`input_${qId}`);
+      if (!inputEl) return;
+      const rawVal = inputEl.value.trim();
+
+      const parsed = parseMeasurement(rawVal);
+      if (parsed.empty) {
+        showToast('Em hãy nhập số và đơn vị đo trước khi bấm Kiểm tra nhé!', '✍️');
+        playSound('warn');
+        inputEl.focus();
+        return;
+      }
+
+      const prevStatus = state.answers[qId]?.status;
+      let status = 'wrong';
+      let msg = '';
+      let revealed = state.answers[qId]?.revealed || false;
+
+      if (parsed.invalid) {
+        status = 'wrong';
+        msg = 'Cách viết chưa đúng! Em ghi số trước, đơn vị sau (ví dụ: <strong>100 g</strong> hoặc <strong>300 ml</strong>).';
+        playSound('warn');
+      } else if (parsed.num === q.answer.num && parsed.unit === q.answer.unit) {
+        status = 'correct';
+        msg = `🎉 Chính xác tuyệt đối! ${q.explain}`;
+        revealed = true;
+      } else if (q.answer.alts && q.answer.alts.some(a => a.num === parsed.num && a.unit === parsed.unit)) {
+        const alt = q.answer.alts.find(a => a.num === parsed.num && a.unit === parsed.unit);
+        // Lưu ý riêng cho trường hợp "1 kg" ở câu 1200 g
+        if (q.id === 'nc-3' && parsed.unit === 'kg') {
+          status = 'wrong';
+          msg = alt.note;
+        } else {
+          status = 'correct';
+          msg = `🎉 ${alt.note} ${q.explain}`;
+          revealed = true;
+        }
+      } else if (parsed.num === q.answer.num && !parsed.unit) {
+        status = 'missing_unit';
+        msg = `⚠️ Em tính đúng số <strong>${parsed.num}</strong> rồi, nhưng <strong>bị thiếu đơn vị đo</strong>! Đề bài yêu cầu viết CẢ SỐ VÀ ĐƠN VỊ (bấm nhanh nút đơn vị bên cạnh rồi Kiểm tra lại nhé).`;
+        playSound('warn');
+      } else if (parsed.num === q.answer.num && parsed.unit !== q.answer.unit) {
+        status = 'wrong_unit';
+        const isWeight = q.unitGroup === 'weight';
+        msg = `⚠️ Đúng số <strong>${parsed.num}</strong> nhưng <strong>sai đơn vị "${parsed.unit}"</strong>! ${isWeight ? 'Đo cân nặng dùng <strong>g</strong> hoặc <strong>kg</strong>' : 'Đo lượng nước dùng <strong>ml</strong> hoặc <strong>l</strong>'}. Kiểm tra kỹ đơn vị nhé!`;
+        playSound('warn');
+      } else if (q.traps && q.traps.some(t => t.num === parsed.num && (!t.unit || t.unit === parsed.unit))) {
+        const trap = q.traps.find(t => t.num === parsed.num && (!t.unit || t.unit === parsed.unit));
+        status = 'wrong';
+        msg = `🪤 ${trap.msg}`;
+        playSound('wrong');
+      } else if (!parsed.unit) {
+        status = 'missing_unit';
+        msg = 'Chưa đúng số và em còn quên ghi đơn vị đo! Hãy nhìn kỹ hình và thêm g, kg, ml hoặc l nhé.';
+        playSound('wrong');
+      } else {
+        status = 'wrong';
+        msg = 'Chưa đúng rồi! Em quan sát thật kỹ từng quả cân hoặc từng vạch chia nước rồi thử lại nhé.';
+        playSound('wrong');
+      }
+
+      // Cập nhật điểm và chuỗi đúng
+      if (status === 'correct') {
+        if (prevStatus !== 'correct') {
+          state.score += 10;
+          state.streak += 1;
+          playSound(state.streak > 0 && state.streak % 5 === 0 ? 'fanfare' : 'correct');
+        } else {
+          playSound('correct');
+        }
+      } else if (status === 'wrong') {
+        state.streak = 0;
+      }
+
+      state.answers[qId] = { status, value: rawVal, msg, revealed };
+      saveState();
+      updateStatsUI();
+      rerenderCard(qId);
+
+      // Rung nhẹ thẻ nếu chưa đúng
+      if (status !== 'correct') {
+        const card = document.getElementById(`card_${qId}`);
+        if (card) {
+          card.classList.remove('animate-shake');
+          void card.offsetWidth;
+          card.classList.add('animate-shake');
+        }
+      }
+    }
+
+    /**
+     * Kiểm tra câu hỏi trắc nghiệm tư duy (nc-8)
+     */
+    function checkMCQ(qId, key) {
+      const q = QUESTIONS.find(x => x.id === qId);
+      if (!q) return;
+      const prevStatus = state.answers[qId]?.status;
+      const isRight = key === q.answerKey;
+      const status = isRight ? 'correct' : 'wrong';
+      const msg = isRight
+        ? `🎉 Xuất sắc! ${q.explain}`
+        : `Chưa đúng rồi! Em nhớ mẹo: muốn tạo ra 3 kg từ 5 kg và 2 kg thì phải làm phép TRỪ (5 − 2 = 3), vậy đặt 2 kg cùng bên với gạo nhé!`;
+
+      if (isRight && prevStatus !== 'correct') {
+        state.score += 15;
+        state.streak += 1;
+        playSound('fanfare');
+      } else if (!isRight) {
+        state.streak = 0;
+        playSound('wrong');
+      } else {
+        playSound('correct');
+      }
+
+      state.answers[qId] = { status, value: key, msg, revealed: isRight };
+      saveState();
+      updateStatsUI();
+      rerenderCard(qId);
+    }
+
+    /**
+     * Gắn nhanh đơn vị đo (g / kg / ml / l) vào ô nhập cho học sinh dễ bấm trên điện thoại
+     */
+    function appendUnit(qId, unit) {
+      const inputEl = document.getElementById(`input_${qId}`);
+      if (!inputEl) return;
+      const cur = inputEl.value.trim();
+      const numOnly = cur.replace(/[a-zA-ZÀ-ỹ\s-]+$/g, '').trim();
+      if (numOnly) {
+        inputEl.value = `${numOnly} ${unit}`;
+      } else {
+        inputEl.value = unit;
+      }
+      playSound('click');
+      inputEl.focus();
+    }
+
+    /**
+     * Bật/tắt gợi ý và tô sáng các vạch chia ẩn trong ca nước SVG
+     */
+    function toggleHint(qId) {
+      const cur = state.answers[qId] || { status: null, value: '', msg: '', revealed: false };
+      cur.revealed = !cur.revealed;
+      state.answers[qId] = cur;
+      playSound('click');
+      rerenderCard(qId);
+    }
+
+    /* =====================================================================
+     * 6. HIỂN THỊ GIAO DIỆN (TABS, BỘ LỌC, THẺ CÂU HỎI, PHÒNG THỰC HÀNH ẢO)
+     * ===================================================================== */
+
+    function renderTabs() {
+      const container = document.getElementById('tabsContainer');
+      container.innerHTML = TABS.map(tab => {
+        const isActive = state.activeTab === tab.id;
+        let badge = '';
+        if (tab.id !== 'lab') {
+          const qs = QUESTIONS.filter(q => q.tab === tab.id);
+          const done = qs.filter(q => state.answers[q.id]?.status === 'correct').length;
+          badge = `<span class="ml-1.5 px-1.5 py-0.5 rounded-full text-[11px] font-black ${
+            isActive ? 'bg-white/25 text-white' : (done === qs.length ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600')
+          }">${done}/${qs.length}</span>`;
+        }
+        return `
+          <button type="button" onclick="setTab('${tab.id}')"
+            class="btn-3d whitespace-nowrap shrink-0 px-3.5 sm:px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center border transition-all ${
+              isActive
+                ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-transparent shadow-md shadow-blue-200'
+                : 'bg-white text-slate-700 border-slate-200 hover:bg-blue-50 hover:border-blue-200'
+            }">
+            <span class="hidden sm:inline">${tab.label}</span>
+            <span class="sm:hidden">${tab.label.split(' ')[0]} ${tab.short}</span>
+            ${badge}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateFilterUI() {
+      const filterBar = document.getElementById('filterBar');
+      if (state.activeTab === 'lab') {
+        filterBar.classList.add('hidden');
+        return;
+      }
+      filterBar.classList.remove('hidden');
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === state.filter;
+        btn.className = `filter-btn px-3 py-1 rounded-xl text-xs font-bold transition-all ${
+          active
+            ? 'bg-slate-900 text-white shadow-sm'
+            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+        }`;
+      });
+    }
+
+    function getCardHTML(q, displayIdx) {
+      const ans = state.answers[q.id] || {};
+      const status = ans.status;
+      const revealed = Boolean(ans.revealed);
+
+      const borderClass = status === 'correct'
+        ? 'border-emerald-300 ring-2 ring-emerald-100'
+        : (status === 'missing_unit' || status === 'wrong_unit')
+          ? 'border-amber-300 ring-2 ring-amber-100'
+          : status === 'wrong'
+            ? 'border-rose-300'
+            : 'border-slate-200 hover:border-blue-200';
+
+      const levelColor = q.level === 'M1'
+        ? 'bg-emerald-100 text-emerald-800'
+        : q.level === 'M2'
+          ? 'bg-amber-100 text-amber-800'
+          : 'bg-rose-100 text-rose-800';
+
+      const statusBadge = status === 'correct'
+        ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-500 text-white">✓ Đúng</span>'
+        : (status === 'missing_unit' || status === 'wrong_unit')
+          ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-400 text-amber-950">! Đơn vị</span>'
+          : status === 'wrong'
+            ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-rose-500 text-white">✗ Thử lại</span>'
+            : '';
+
+      const unitChips = q.unitGroup === 'weight'
+        ? ['g', 'kg']
+        : ['ml', 'l'];
+
+      // Khối nhập đáp án (điền số+đơn vị HOẶC trắc nghiệm tư duy)
+      let interactionHTML = '';
+      if (q.mode === 'mcq') {
+        interactionHTML = `
+          <div class="space-y-2 mt-3">
+            ${q.options.map(opt => {
+              const chosen = ans.value === opt.key;
+              const isCorrectChoice = opt.key === q.answerKey;
+              let cls = 'bg-slate-50 hover:bg-blue-50 border-slate-200 text-slate-700';
+              if (status === 'correct' && isCorrectChoice) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900';
+              else if (chosen && !isCorrectChoice) cls = 'bg-rose-50 border-rose-400 text-rose-900';
+              return `
+                <button type="button" onclick="checkMCQ('${q.id}', '${opt.key}')"
+                  class="w-full text-left px-3.5 py-2.5 rounded-2xl border-2 text-xs sm:text-sm font-semibold transition-all flex gap-2.5 items-start ${cls}">
+                  <span class="w-6 h-6 rounded-lg bg-white border border-slate-300 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">${opt.key}</span>
+                  <span>${opt.text}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        const placeholder = q.unitGroup === 'weight' ? 'VD: 100 g' : 'VD: 300 ml';
+        interactionHTML = `
+          <div class="mt-3">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <div class="flex-1 flex items-center gap-1.5 bg-slate-50 border-2 border-slate-200 focus-within:border-blue-500 focus-within:bg-white rounded-2xl px-3 py-1.5 transition-all">
+                <input id="input_${q.id}" type="text" value="${(ans.value || '').replace(/"/g, '&quot;')}"
+                  placeholder="${placeholder}"
+                  inputmode="text"
+                  onkeydown="if(event.key==='Enter'){checkQuestion('${q.id}');}"
+                  class="w-full bg-transparent outline-none font-display font-extrabold text-base text-slate-900 placeholder:font-medium placeholder:text-slate-400"/>
+                <!-- Nút chạm nhanh đơn vị -->
+                <div class="flex items-center gap-1 shrink-0">
+                  ${unitChips.map(u => `
+                    <button type="button" onclick="appendUnit('${q.id}', '${u}')"
+                      class="px-2.5 py-1 rounded-xl bg-white hover:bg-blue-100 border border-slate-300 text-xs font-black text-blue-700 shadow-sm active:scale-95">
+                      ${u}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              <button type="button" onclick="checkQuestion('${q.id}')"
+                class="btn-3d px-4 py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-sm shadow-sm shrink-0">
+                Kiểm tra
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Phản hồi kết quả
+      const feedbackBox = status
+        ? `<div class="mt-3 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed animate-pop ${
+            status === 'correct'
+              ? 'bg-emerald-50 border border-emerald-200 text-emerald-900'
+              : (status === 'missing_unit' || status === 'wrong_unit')
+                ? 'bg-amber-50 border border-amber-300 text-amber-950'
+                : 'bg-rose-50 border border-rose-200 text-rose-900'
+          }">${ans.msg}</div>`
+        : '';
+
+      // Gợi ý (ẩn trong chế độ Thi thử nếu chưa trả lời đúng)
+      const hintBtn = (!state.examMode || status === 'correct')
+        ? `<button type="button" onclick="toggleHint('${q.id}')" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 py-1">
+             <span>${revealed ? '🙈 Ẩn gợi ý' : '💡 Xem gợi ý &amp; hiện vạch chia'}</span>
+           </button>`
+        : `<span class="text-[11px] font-bold text-slate-400">🔒 Đang ẩn gợi ý (Chế độ thi thử)</span>`;
+
+      const hintBox = (revealed && status !== 'correct' && !state.examMode)
+        ? `<div class="mt-2 rounded-2xl bg-indigo-50 border border-indigo-200 px-3 py-2 text-xs text-indigo-900">
+             <strong>Gợi ý:</strong> ${q.hint}
+           </div>`
+        : '';
+
+      return `
+        <article id="card_${q.id}" class="bg-white rounded-3xl border-2 ${borderClass} shadow-sm p-4 sm:p-5 flex flex-col justify-between transition-all">
+          <div>
+            <!-- Thanh đầu thẻ -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-slate-900 text-white">Câu ${displayIdx}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${levelColor}">${q.level}</span>
+                ${statusBadge}
+              </div>
+              <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full max-w-full truncate" title="${q.source}">
+                ${q.source}
+              </span>
+            </div>
+
+            <!-- Đề bài -->
+            <h3 class="font-bold text-sm sm:text-[15px] text-slate-900 leading-snug mb-3">
+              ${q.prompt}
+            </h3>
+
+            <!-- Khung hình SVG sắc nét -->
+            <div class="bg-gradient-to-b from-slate-50 to-blue-50/35 rounded-2xl border border-slate-100 p-2 sm:p-3 flex items-center justify-center min-h-[195px]">
+              ${renderDiagram(q, revealed, '_ui')}
+            </div>
+          </div>
+
+          <div class="mt-1">
+            ${interactionHTML}
+            ${feedbackBox}
+            <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+              ${hintBtn}
+              <span class="text-[11px] font-semibold text-slate-400">
+                ${q.unitGroup === 'weight' ? 'Đơn vị: g hoặc kg' : 'Đơn vị: ml hoặc l'}
+              </span>
+            </div>
+            ${hintBox}
+          </div>
+        </article>
+      `;
+    }
+
+    function rerenderCard(qId) {
+      const q = QUESTIONS.find(x => x.id === qId);
+      if (!q) return;
+      const oldCard = document.getElementById(`card_${qId}`);
+      if (!oldCard) return;
+      const list = getVisibleQuestions();
+      const idx = list.findIndex(x => x.id === qId) + 1;
+      const temp = document.createElement('div');
+      temp.innerHTML = getCardHTML(q, idx);
+      oldCard.replaceWith(temp.firstElementChild);
+      renderTabs();
+    }
+
+    function getVisibleQuestions() {
+      return QUESTIONS.filter(q => {
+        if (q.tab !== state.activeTab) return false;
+        if (state.filter === 'all') return true;
+        return q.type === state.filter;
+      });
+    }
+
+    function renderMain() {
+      const main = document.getElementById('mainContent');
+      renderTabs();
+      updateFilterUI();
+      updateStatsUI();
+
+      if (state.activeTab === 'lab') {
+        main.innerHTML = renderLabHTML();
+        return;
+      }
+
+      const activeTabObj = TABS.find(t => t.id === state.activeTab);
+      const list = getVisibleQuestions();
+      document.getElementById('sectionMeta').textContent = `Hiển thị ${list.length} câu hỏi`;
+
+      if (list.length === 0) {
+        main.innerHTML = `
+          <div class="bg-white rounded-3xl border border-slate-200 p-8 text-center">
+            <div class="text-4xl mb-2">🔍</div>
+            <h3 class="font-display font-bold text-lg text-slate-800">Không có câu thuộc bộ lọc này ở tab hiện tại</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-4">Hãy chọn "Tất cả" hoặc chuyển sang tab khác để xem thêm bài tập nhé.</p>
+            <button type="button" onclick="setFilter('all')" class="px-4 py-2 rounded-2xl bg-blue-600 text-white font-bold text-sm">Hiện tất cả câu hỏi</button>
+          </div>
+        `;
+        return;
+      }
+
+      main.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+          ${list.map((q, idx) => getCardHTML(q, idx + 1)).join('')}
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+     * 7. PHÒNG THỰC HÀNH ẢO (CÂN ĐĨA & CA ĐONG TƯƠNG TÁC CHO THẦY CÔ & HS)
+     * ===================================================================== */
+    function renderLabHTML() {
+      const leftTotal = labState.leftWeights.reduce((a, b) => a + b, 0);
+      const rightTotal = labState.rightItemWeight + labState.rightWeights.reduce((a, b) => a + b, 0);
+      const diff = rightTotal - leftTotal;
+      // Nghiêng thực tế (trái nặng -> tilt âm; phải nặng -> tilt dương)
+      const tilt = Math.max(-13, Math.min(13, diff * 0.04));
+
+      const balanced = diff === 0;
+      const stepMl = Math.round(labState.cupCapacity / labState.cupDivisions);
+
+      const leftItems = labState.leftWeights.map(w => ({
+        type: 'weight',
+        label: w === 1000 ? '1 kg' : `${w} g`,
+        w: w <= 50 ? 36 : 44
+      }));
+      const rightItems = [
+        { type: 'item', icon: labState.rightItemIcon },
+        ...labState.rightWeights.map(w => ({
+          type: 'weight',
+          label: w === 1000 ? '1 kg' : `${w} g`,
+          w: w <= 50 ? 36 : 44
+        }))
+      ];
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- TRẠM 1: THỰC HÀNH CÂN HAI ĐĨA -->
+          <div class="bg-white rounded-3xl border-2 border-blue-200 shadow-sm p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 class="font-display font-black text-lg text-slate-900">⚖️ Cân đĩa tự thử nghiệm</h2>
+                <p class="text-xs text-slate-500">Đặt quả cân vào đĩa trái để tìm khối lượng vật trên đĩa phải!</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-black ${balanced ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
+                ${balanced ? '✓ Đã thăng bằng!' : (diff > 0 ? 'Đĩa phải nặng hơn' : 'Đĩa trái nặng hơn')}
+              </span>
+            </div>
+
+            <div class="bg-gradient-to-b from-slate-50 to-blue-50/40 rounded-2xl border border-slate-100 p-2 mb-3">
+              ${renderBalanceScale({ leftItems, rightItems, tilt, uid: 'lab_sc' })}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-slate-50 rounded-2xl px-3 py-2 mb-3 border border-slate-200">
+              <span>Đĩa trái: <strong class="text-blue-700">${leftTotal} g</strong></span>
+              <span>Đĩa phải: <strong class="text-emerald-700">Vật (${labState.rightItemWeight} g)${labState.rightWeights.length ? ' + ' + labState.rightWeights.reduce((a,b)=>a+b,0) + ' g' : ''}</strong></span>
+            </div>
+
+            <div class="space-y-2.5">
+              <div>
+                <div class="text-xs font-bold text-slate-600 mb-1.5">Bấm thêm quả cân vào đĩa TRÁI (tối đa 4 quả):</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${[20, 50, 100, 200, 500, 1000].map(w => `
+                    <button type="button" onclick="labAddWeight(${w})" class="btn-3d px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-extrabold">
+                      + ${w === 1000 ? '1 kg' : w + ' g'}
+                    </button>
+                  `).join('')}
+                  <button type="button" onclick="labClearWeights()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-extrabold">
+                    Bỏ hết quả cân
+                  </button>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+                <span class="text-xs font-bold text-slate-600">Đổi đồ vật cần cân:</span>
+                <button type="button" onclick="labSetItem('mi-chinh', 100)" class="px-2.5 py-1 rounded-xl border text-xs font-bold ${labState.rightItemIcon==='mi-chinh'?'bg-blue-100 border-blue-400 text-blue-800':'bg-white border-slate-200'}">Mì chính (100g)</button>
+                <button type="button" onclick="labSetItem('duong', 500)" class="px-2.5 py-1 rounded-xl border text-xs font-bold ${labState.rightItemIcon==='duong'?'bg-blue-100 border-blue-400 text-blue-800':'bg-white border-slate-200'}">Đường (500g)</button>
+                <button type="button" onclick="labSetItem('tao', 350)" class="px-2.5 py-1 rounded-xl border text-xs font-bold ${labState.rightItemIcon==='tao'?'bg-blue-100 border-blue-400 text-blue-800':'bg-white border-slate-200'}">Túi táo (350g)</button>
+                <button type="button" onclick="labSetItem('gao', 1000)" class="px-2.5 py-1 rounded-xl border text-xs font-bold ${labState.rightItemIcon==='gao'?'bg-blue-100 border-blue-400 text-blue-800':'bg-white border-slate-200'}">Túi gạo (1kg)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TRẠM 2: THỰC HÀNH CA ĐONG NƯỚC -->
+          <div class="bg-white rounded-3xl border-2 border-emerald-200 shadow-sm p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 class="font-display font-black text-lg text-slate-900">🧪 Ca đong nước tự đổ</h2>
+                <p class="text-xs text-slate-500">Kéo thanh trượt để rót nước, thử Ẩn số vạch giữa để đố bạn!</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-sm font-black bg-sky-100 text-sky-800">
+                ${labState.cupHideMiddle ? '??? ml' : labState.cupWater + ' ml'}
+              </span>
+            </div>
+
+            <div class="bg-gradient-to-b from-slate-50 to-emerald-50/40 rounded-2xl border border-slate-100 p-2 mb-3 flex items-center justify-center">
+              ${renderMeasuringCup({
+                capacity: labState.cupCapacity,
+                waterLevel: labState.cupWater,
+                divisions: labState.cupDivisions,
+                labelMode: labState.cupHideMiddle ? 'top-only' : 'all',
+                useLiterTop: labState.cupCapacity === 1000,
+                waterColor: '#0ea5e9',
+                uid: 'lab_cup'
+              })}
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                  <span>Kéo để rót thêm / bớt nước:</span>
+                  <span>Mỗi vạch = <strong class="text-blue-700">${stepMl} ml</strong></span>
+                </div>
+                <input type="range" class="water-slider w-full" min="0" max="${labState.cupCapacity}" step="${stepMl}" value="${labState.cupWater}"
+                  oninput="labSetWater(this.value)"/>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="labSetCup(500, 5)" class="px-3 py-1.5 rounded-xl border text-xs font-bold ${labState.cupCapacity===500 && labState.cupDivisions===5 ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white border-slate-200'}">Ca 500 ml (5 vạch)</button>
+                <button type="button" onclick="labSetCup(1000, 5)" class="px-3 py-1.5 rounded-xl border text-xs font-bold ${labState.cupCapacity===1000 && labState.cupDivisions===5 ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white border-slate-200'}">Ca 1 l (5 vạch)</button>
+                <button type="button" onclick="labSetCup(1000, 4)" class="px-3 py-1.5 rounded-xl border text-xs font-bold ${labState.cupCapacity===1000 && labState.cupDivisions===4 ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white border-slate-200'}">Ca 1 l (4 vạch)</button>
+              </div>
+
+              <label class="flex items-center gap-2.5 bg-amber-50 border border-amber-200 rounded-2xl p-3 cursor-pointer">
+                <input type="checkbox" ${labState.cupHideMiddle ? 'checked' : ''} onchange="labToggleHide(this.checked)" class="w-4 h-4 accent-amber-600 rounded">
+                <span class="text-xs font-bold text-amber-900">Chế độ "Tự đố nhau": Chỉ hiện số lớn nhất trên đỉnh ca (giống đề thi!)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function labAddWeight(w) {
+      if (labState.leftWeights.length >= 4) {
+        showToast('Đĩa cân chỉ đặt tối đa 4 quả cân để nhìn cho rõ nhé!', '⚖️');
+        return;
+      }
+      labState.leftWeights.push(w);
+      playSound('click');
+      const lt = labState.leftWeights.reduce((a, b) => a + b, 0);
+      if (lt === labState.rightItemWeight) playSound('correct');
+      renderMain();
+    }
+    function labClearWeights() {
+      labState.leftWeights = [];
+      playSound('click');
+      renderMain();
+    }
+    function labSetItem(icon, weight) {
+      labState.rightItemIcon = icon;
+      labState.rightItemWeight = weight;
+      playSound('click');
+      renderMain();
+    }
+    function labSetWater(val) {
+      labState.cupWater = parseInt(val, 10);
+      renderMain();
+    }
+    function labSetCup(cap, div) {
+      labState.cupCapacity = cap;
+      labState.cupDivisions = div;
+      labState.cupWater = Math.round((cap / div) * 2);
+      playSound('click');
+      renderMain();
+    }
+    function labToggleHide(checked) {
+      labState.cupHideMiddle = checked;
+      playSound('click');
+      renderMain();
+    }
+
+    /* =====================================================================
+     * 8. ĐIỀU KHIỂN CHUNG, TIẾN ĐỘ & IN PHIẾU A4 CHO LỚP 3A10
+     * ===================================================================== */
+    function setTab(tabId) {
+      state.activeTab = tabId;
+      state.filter = 'all';
+      playSound('click');
+      renderMain();
+    }
+
+    function setFilter(f) {
+      state.filter = f;
+      playSound('click');
+      renderMain();
+    }
+
+    function toggleExamMode() {
+      state.examMode = !state.examMode;
+      const btn = document.getElementById('btnModeToggle');
+      if (state.examMode) {
+        btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100';
+        btn.innerHTML = '📝 Chế độ: Thi thử (Ẩn gợi ý)';
+        showToast('Đã bật chế độ Thi thử: tạm ẩn gợi ý!', '📝');
+      } else {
+        btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100';
+        btn.innerHTML = '💡 Chế độ: Luyện tập (Có gợi ý)';
+        showToast('Đã bật chế độ Luyện tập: có gợi ý vạch chia!', '💡');
+      }
+      playSound('click');
+      renderMain();
+    }
+
+    function toggleDiagnosis() {
+      state.diagOpen = !state.diagOpen;
+      document.getElementById('diagnosisBody').classList.toggle('hidden', !state.diagOpen);
+      document.getElementById('diagChevron').style.transform = state.diagOpen ? 'rotate(0deg)' : 'rotate(-90deg)';
+    }
+
+    function updateStatsUI() {
+      const total = QUESTIONS.length;
+      const correct = QUESTIONS.filter(q => state.answers[q.id]?.status === 'correct').length;
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById('statCorrect').textContent = correct;
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statScore').textContent = state.score;
+      document.getElementById('statStreak').textContent = state.streak;
+      document.getElementById('globalProgressBar').style.width = `${pct}%`;
+      document.getElementById('globalProgressPct').textContent = `${pct}%`;
+    }
+
+    function openPrintModal() {
+      document.getElementById('printModal').classList.remove('hidden');
+      document.getElementById('printModal').classList.add('flex');
+    }
+    function openResetModal() {
+      document.getElementById('resetModal').classList.remove('hidden');
+      document.getElementById('resetModal').classList.add('flex');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.getElementById(id).classList.remove('flex');
+    }
+
+    function confirmReset() {
+      state.answers = {};
+      state.score = 0;
+      state.streak = 0;
+      saveState();
+      closeModal('resetModal');
+      showToast('Đã làm mới toàn bộ bài tập!', '✨');
+      playSound('click');
+      renderMain();
+    }
+
+    let toastTimer = null;
+    function showToast(message, icon = '✨') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = message;
+      document.getElementById('toastIcon').textContent = icon;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    /**
+     * Dựng bản in A4 đẹp mắt gồm khung tên HS 3A10, hình SVG sắc nét & dòng chấm điền cả số + đơn vị
+     */
+    function executePrint() {
+      const source = document.getElementById('printSourceSelect').value;
+      const withAnswers = document.getElementById('printWithAnswers').checked;
+      const withHints = document.getElementById('printWithHints').checked;
+
+      let list = [];
+      let titleText = '';
+      if (source === 'mix') {
+        titleText = 'PHIẾU LUYỆN TẬP TỔNG HỢP: GAM (g, kg) & MI-LI-LÍT (ml, l)';
+        list = ['tt-1', 'tt-2', 'tt-8', 'sgk-2', 'sgk-8', 'vbt-3', 'vbt-4', 'vbt-8', 'nc-1', 'nc-4']
+          .map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+      } else if (source === 'all') {
+        titleText = 'BỘ ĐỀ LUYỆN TẬP TOÀN DIỆN (33 CÂU): GAM & MI-LI-LÍT';
+        list = QUESTIONS;
+      } else {
+        const t = TABS.find(x => x.id === source);
+        titleText = `PHIẾU LUYỆN TẬP: ${t ? t.short.toUpperCase() : ''} – GAM & MI-LI-LÍT`;
+        list = QUESTIONS.filter(q => q.tab === source);
+      }
+
+      const nameDisplay = state.studentName ? state.studentName : '.....................................................';
+
+      const cardsHTML = list.map((q, idx) => `
+        <div class="print-card">
+          <div style="font-weight:800; font-size:10.5pt; margin-bottom:4px;">
+            Câu ${idx + 1} (${q.level}): ${q.prompt.replace(/\.\.\.\.\.\.\.\.\.\./g, '..................')}
+          </div>
+          <div style="font-size:8pt; color:#64748b; margin-bottom:5px;">Nguồn: ${q.source}</div>
+          <div style="max-height:155px; display:flex; align-items:center; justify-content:center;">
+            <div style="width:${q.diagram.kind === 'cup' || q.diagram.kind === 'dial' ? '145px' : (q.diagram.kind === 'double-balance' ? '100%' : '265px')}; max-width:100%;">
+              ${renderDiagram(q, false, '_pr_' + idx)}
+            </div>
+          </div>
+          ${q.mode === 'mcq'
+            ? `<div style="font-size:9pt; margin-top:6px; line-height:1.4;">
+                 ${q.options.map(o => `<div><strong>${o.key}.</strong> ${o.text}</div>`).join('')}
+               </div>`
+            : `<div style="font-size:10pt; font-weight:700; margin-top:6px; border-top:1px dashed #cbd5e1; padding-top:4px;">
+                 Trả lời: ...................................................
+               </div>`
+          }
+        </div>
+      `).join('');
+
+      const answerKeyHTML = withAnswers ? `
+        <div style="page-break-before: always; padding-top:10px;">
+          <h2 style="font-size:14pt; font-weight:900; margin-bottom:8px; text-align:center;">
+            ĐÁP ÁN &amp; HƯỚNG DẪN CHẤM – LỚP 3A10
+          </h2>
+          <table style="width:100%; border-collapse:collapse; font-size:9.5pt;">
+            <thead>
+              <tr style="background:#f1f5f9;">
+                <th style="border:1px solid #94a3b8; padding:6px; width:55px;">Câu</th>
+                <th style="border:1px solid #94a3b8; padding:6px; width:100px;">Đáp án đúng</th>
+                <th style="border:1px solid #94a3b8; padding:6px; text-align:left;">Giải thích ngắn &amp; lưu ý lỗi HS</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map((q, idx) => `
+                <tr>
+                  <td style="border:1px solid #94a3b8; padding:5px; text-align:center; font-weight:800;">${idx + 1}</td>
+                  <td style="border:1px solid #94a3b8; padding:5px; text-align:center; font-weight:800; color:#1d4ed8;">
+                    ${q.mode === 'mcq' ? q.answerKey : `${q.answer.num} ${q.answer.unit}`}
+                  </td>
+                  <td style="border:1px solid #94a3b8; padding:5px;">${q.explain}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : '';
+
+      document.getElementById('printArea').innerHTML = `
+        <div style="border-bottom:2px solid #0f172a; padding-bottom:8px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:flex-end;">
+          <div>
+            <div style="font-size:9.5pt; font-weight:700;">MÔN TOÁN – LỚP 3A10</div>
+            <div style="font-size:13pt; font-weight:900; margin-top:2px;">${titleText}</div>
+          </div>
+          <div style="text-align:right; font-size:9.5pt;">
+            <div>Họ và tên: <strong>${nameDisplay}</strong></div>
+            <div>Điểm: ............ / 10 &nbsp;|&nbsp; Ngày: ... / ... / 202...</div>
+          </div>
+        </div>
+        ${withHints ? `
+          <div style="background:#f8fafc; border:1px solid #94a3b8; border-radius:8px; padding:6px 10px; font-size:9pt; margin-bottom:10px;">
+            <strong>Nhắc nhở trước khi làm bài:</strong> (1) Đếm kỹ số chữ số 0 trên quả cân (phân biệt <strong>100 g</strong> và <strong>1000 g</strong>).
+            (2) Với ca nước, <strong>đếm số khoảng chia</strong> thay vì đọc nhãn trên đỉnh ca.
+            (3) Ghi đủ <strong>cả SỐ và ĐƠN VỊ ĐO</strong> (g, kg, ml hoặc l).
+          </div>
+        ` : ''}
+        <div class="print-grid">${cardsHTML}</div>
+        ${answerKeyHTML}
+      `;
+
+      closeModal('printModal');
+      setTimeout(() => {
+        try {
+          window.print();
+        } catch (e) {
+          showToast('Trình duyệt đang chặn in tự động. Hãy bấm Ctrl+P (Cmd+P) nhé!', '🖨️');
+        }
+      }, 150);
+    }
+
+    /* =====================================================================
+     * 9. KHỞI TẠO KHI TẢI TRANG
+     * ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      const nameInput = document.getElementById('studentNameInput');
+      if (nameInput && state.studentName) {
+        nameInput.value = state.studentName;
+      }
+      renderMain();
+    });
+  </script>
+</body>
+</html>
